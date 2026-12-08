@@ -1,0 +1,27 @@
+services:
+  fetch:
+    image: alpine/git:latest
+    entrypoint: ["sh", "-c"]
+    command:
+      - "rm -rf /tmp/new && git clone --depth 1 https://github.com/sochoag/codeto3dprint-web /tmp/new && find /repo -mindepth 1 -delete && cp -a /tmp/new/. /repo/"
+    volumes:
+      - repo:/repo
+
+  web:
+    image: nginx:alpine
+    restart: unless-stopped
+    depends_on:
+      fetch:
+        condition: service_completed_successfully
+    command: ["sh", "-c", "cp /srv/repo/nginx.conf /etc/nginx/conf.d/default.conf && exec nginx -g 'daemon off;'"]
+    volumes:
+      - repo:/srv/repo:ro
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.codeto3dprint.rule=Host(`codeto3dprint.cloud`) || Host(`www.codeto3dprint.cloud`)
+      - traefik.http.routers.codeto3dprint.entrypoints=websecure
+      - traefik.http.routers.codeto3dprint.tls.certresolver=letsencrypt
+      - traefik.http.services.codeto3dprint.loadbalancer.server.port=80
+
+volumes:
+  repo:
