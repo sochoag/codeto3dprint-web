@@ -45,7 +45,7 @@ export default defineConfig({
     emptyOutDir: true,
     assetsDir: 'build',
     // Three.js va en un archivo aparte que solo carga la portada 3D.
-    chunkSizeWarningLimit: 600,
+    chunkSizeWarningLimit: 700, // Three.js con el cargador de modelos GLB
     rollupOptions: {
       input: { es: resolve(raiz, 'index.html'), en: resolve(raiz, 'en/index.html') },
     },

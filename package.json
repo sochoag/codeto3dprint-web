@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "modelos": "npx -y sculta-3d@0.4.6 eval --strict --scene --out sitio/estaticos/assets/u1.glb sitio/modelos/snapmaker-u1.sculta"
   },
   "devDependencies": {
     "vite": "8.4.2"

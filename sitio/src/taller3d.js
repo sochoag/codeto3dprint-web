@@ -1,64 +1,38 @@
-// Portada 3D: una impresora de cama móvil imprime un jarrón capa por capa.
-// La altura impresa la controla el scroll (o una animación en móvil).
+// Portada 3D: una Snapmaker U1 (cuatro cabezales que se cambian solos) imprime el cubo de codeto3Dprint.
+// El modelo sale de sitio/modelos/snapmaker-u1.sculta (npm run modelos genera estaticos/assets/u1.glb).
+// Aquí solo se anima: la cama baja capa por capa, el carro va al muelle a cambiar de cabezal según el color,
+// las luces siguen al tema y la cámara pasa de ver la impresora entera a la vista del logo.
 import {
-  BoxGeometry, BufferAttribute, BufferGeometry, Color, ConeGeometry, CylinderGeometry, DirectionalLight,
-  DoubleSide, Group, HemisphereLight, Line, LineBasicMaterial, Mesh, MeshStandardMaterial, PerspectiveCamera,
-  Plane, PointLight, Scene, Shape, ShapeGeometry, Vector3, WebGLRenderer,
+  AdditiveBlending, Color, DirectionalLight, DoubleSide, Group, HemisphereLight, Mesh, MeshBasicMaterial,
+  MeshStandardMaterial, PerspectiveCamera, Plane, PlaneGeometry, PointLight, Scene, Vector3, WebGLRenderer,
 } from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
-const CAPAS = 120;
-const LADOS = 128;
-const ALTO = 1.5; // altura del jarrón
-const CAMA = 0.06; // grosor de la cama
+const CAPAS = 500; // 100 mm a 0,2 mm por capa
+const HN = 4.6; // altura de la punta de la boquilla (1 unidad = 100 mm)
+const ZG = HN + 0.88; // altura del pórtico
+const ZD = -1.95; // fila del muelle de cabezales, al fondo
+const DX = [-1.2, -0.4, 0.4, 1.2]; // un lugar en el muelle por cabezal
+const REPOSO = { x: 0, z: -1.1 }; // donde espera el carro sin cabezal
+const LADO = 0.46; // medio lado del recorrido de la boquilla sobre el cubo
+const BAJADA = 0.6; // al terminar, la cama baja un poco para mostrar la pieza
+
+// Qué cabezal imprime a cada altura (estilizado): T0 blanco, T1 acento, T2 azul marino, T3 gris oscuro.
+const TURNOS = [[0, 0], [0.1, 1], [0.24, 3], [0.38, 0], [0.5, 1], [0.64, 3], [0.78, 0], [0.9, 1], [0.985, 2]];
+const herramientaEn = (h) => { let t = 0; for (const [desde, i] of TURNOS) if (h >= desde) t = i; return t; };
+
 const suave = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+const mezcla = (a, b, t) => a + (b - a) * t;
+const leeColor = (v, porDefecto) => new Color(getComputedStyle(document.documentElement).getPropertyValue(v).trim() || porDefecto);
 
-// Radio del jarrón a una altura t (0 a 1) y un ángulo: panza, cuello, borde abierto y seis lóbulos que giran.
-function radio(t, angulo) {
-  const perfil = 0.34 + 0.2 * Math.sin(Math.PI * Math.min(t / 0.82, 1)) * (1 - 0.35 * t) + 0.1 * suave(0.8, 1, t);
-  return perfil * (1 + 0.075 * Math.cos(6 * (angulo + t * 1.2)));
+// Punto del contorno de la capa: un cuadrado recorrido a velocidad constante
+function contorno(s) {
+  const u = ((s % 4) + 4) % 4; const k = u % 1; const l = LADO;
+  if (u < 1) return [mezcla(-l, l, k), l];
+  if (u < 2) return [l, mezcla(l, -l, k)];
+  if (u < 3) return [mezcla(l, -l, k), -l];
+  return [-l, mezcla(-l, l, k)];
 }
-
-function geometriaJarron() {
-  // Dos anillos por capa: el del medio sobresale un poco para que se vean las líneas de capa.
-  const anillos = CAPAS * 2 + 1;
-  const pos = new Float32Array(anillos * (LADOS + 1) * 3);
-  let k = 0;
-  for (let i = 0; i < anillos; i++) {
-    const t = i / (anillos - 1);
-    const bulto = i % 2 ? 0.006 : 0;
-    for (let j = 0; j <= LADOS; j++) {
-      const a = (j / LADOS) * Math.PI * 2;
-      const r = radio(t, a) + bulto;
-      pos[k++] = Math.cos(a) * r; pos[k++] = CAMA / 2 + t * ALTO; pos[k++] = Math.sin(a) * r;
-    }
-  }
-  const idx = [];
-  for (let i = 0; i < anillos - 1; i++) {
-    for (let j = 0; j < LADOS; j++) {
-      const a = i * (LADOS + 1) + j; const b = a + LADOS + 1;
-      idx.push(a, b, a + 1, b, b + 1, a + 1);
-    }
-  }
-  const g = new BufferGeometry();
-  g.setAttribute('position', new BufferAttribute(pos, 3));
-  g.setIndex(idx);
-  g.computeVertexNormals();
-  return g;
-}
-
-function geometriaFondo() {
-  const forma = new Shape();
-  for (let j = 0; j <= LADOS; j++) {
-    const a = (j / LADOS) * Math.PI * 2; const r = radio(0, a);
-    if (j === 0) forma.moveTo(Math.cos(a) * r, -Math.sin(a) * r); else forma.lineTo(Math.cos(a) * r, -Math.sin(a) * r);
-  }
-  const g = new ShapeGeometry(forma);
-  g.rotateX(-Math.PI / 2);
-  g.translate(0, CAMA / 2 + 0.002, 0);
-  return g;
-}
-
-const leeColor = (v) => new Color(getComputedStyle(document.documentElement).getPropertyValue(v).trim() || '#2467ad');
 
 export function crearTaller(contenedor, { estatico = false } = {}) {
   let render;
@@ -71,70 +45,92 @@ export function crearTaller(contenedor, { estatico = false } = {}) {
   contenedor.appendChild(render.domElement);
 
   const escena = new Scene();
-  const camara = new PerspectiveCamera(30, 1, 0.1, 50);
-  const cielo = new HemisphereLight(0xffffff, 0x8899aa, 1.5);
-  const sol = new DirectionalLight(0xffffff, 2.4);
-  sol.position.set(3, 6, 4);
-  escena.add(cielo, sol);
+  const camara = new PerspectiveCamera(30, 1, 0.1, 80);
 
-  // Materiales: el color de la pieza sigue al color de acento del tema
-  const matPieza = new MeshStandardMaterial({ roughness: 0.5, metalness: 0.05, side: DoubleSide });
-  const matCama = new MeshStandardMaterial({ roughness: 0.85 });
-  const matMaquina = new MeshStandardMaterial({ roughness: 0.6, metalness: 0.3 });
-  const matBoquilla = new MeshStandardMaterial({ color: 0xc9a227, roughness: 0.3, metalness: 0.8 });
-  const matLinea = new LineBasicMaterial({ transparent: true, opacity: 0.95 });
+  // Luces: cielo suave, una principal, la barra LED del techo, un contraluz de acento que gira y el brillo de la boquilla
+  const cielo = new HemisphereLight(0xffffff, 0x8899aa, 1.2);
+  const sol = new DirectionalLight(0xffffff, 2.2);
+  sol.position.set(6, 11, 8);
+  const techo = new PointLight(0xffffff, 18, 0, 2);
+  techo.position.set(0, 6.7, 1.4);
+  const contraluz = new PointLight(0xffffff, 0, 0, 2);
+  const brillo = new PointLight(0xffffff, 0, 1.4, 2);
+  escena.add(cielo, sol, techo, contraluz, brillo);
 
-  // Corte: solo se ve lo que está por debajo de la capa actual
-  const corte = new Plane(new Vector3(0, -1, 0), 0);
-  matPieza.clippingPlanes = [corte];
+  // Colores de los cuatro filamentos; T1 sigue al acento del tema
+  const colores = [new Color('#f1f4f8'), new Color('#2467ad'), new Color('#13305e'), new Color('#30353e')];
+  const corte = new Plane(new Vector3(0, -1, 0), 100); // solo se ve lo que ya está por debajo de la boquilla
+  const matCubo = (i, extra = {}) => new MeshStandardMaterial({ color: colores[i], roughness: 0.55, metalness: 0.02, clippingPlanes: [corte], ...extra });
+  const mats = {
+    cuerpo: matCubo(0, { side: DoubleSide }),
+    bordes: matCubo(1),
+    terminal: matCubo(1, { emissive: new Color(0x000000) }),
+    cursor: matCubo(1, { emissive: new Color(0x000000) }),
+    lineas: matCubo(3),
+    pistas: matCubo(2, { emissive: new Color(0x000000) }),
+  };
+  // La capa que se está imprimiendo, del color del cabezal montado
+  const tapa = new Mesh(new PlaneGeometry(0.98, 0.98), new MeshStandardMaterial({ roughness: 0.4, emissive: new Color(0x000000) }));
+  tapa.rotation.x = -Math.PI / 2;
+  // Halo bajo la pieza al terminar
+  const halo = new Mesh(new PlaneGeometry(2.6, 2.6), new MeshBasicMaterial({ transparent: true, opacity: 0, blending: AdditiveBlending, depthWrite: false }));
+  halo.rotation.x = -Math.PI / 2;
 
-  // Cama que se mueve hacia adelante y atrás, con la pieza encima
-  const mesa = new Group();
-  const cama = new Mesh(new BoxGeometry(2.2, CAMA, 2.2), matCama);
-  const jarron = new Mesh(geometriaJarron(), matPieza);
-  const fondo = new Mesh(geometriaFondo(), matPieza);
-  const anillo = new Line(new BufferGeometry(), matLinea);
-  const puntos = new Float32Array((LADOS + 1) * 3);
-  anillo.geometry.setAttribute('position', new BufferAttribute(puntos, 3));
-  mesa.add(cama, jarron, fondo, anillo);
+  const mesa = new Group(); // cama y pieza: en una CoreXY solo suben y bajan
+  const portico = new Group(); // vigas de carbono, se mueven de adelante hacia atrás
+  const carro = new Group(); // corre sobre el pórtico de lado a lado
+  const cabezales = [];
+  const bandas = [];
+  let matLed = null; let matPantalla = null;
+  let listo = false;
 
-  // Estructura fija: base, dos columnas, viga superior y el eje X que sube con cada capa
-  const maquina = new Group();
-  const base = new Mesh(new BoxGeometry(0.9, 0.08, 3.6), matMaquina);
-  base.position.y = -0.1;
-  const colIzq = new Mesh(new BoxGeometry(0.1, 2.5, 0.12), matMaquina);
-  const colDer = colIzq.clone();
-  colIzq.position.set(-1.45, 1.15, -0.25); colDer.position.set(1.45, 1.15, -0.25);
-  const viga = new Mesh(new BoxGeometry(3.0, 0.1, 0.12), matMaquina);
-  viga.position.set(0, 2.42, -0.25);
-  const ejeX = new Mesh(new BoxGeometry(2.9, 0.07, 0.07), matMaquina);
-  maquina.add(base, colIzq, colDer, viga, ejeX);
-
-  // Cabezal con boquilla y un brillo donde sale el filamento
-  const cabezal = new Group();
-  const bloque = new Mesh(new BoxGeometry(0.24, 0.2, 0.22), matMaquina);
-  bloque.position.y = 0.2;
-  const calentador = new Mesh(new BoxGeometry(0.12, 0.06, 0.12), matBoquilla);
-  calentador.position.y = 0.075;
-  const boquilla = new Mesh(new ConeGeometry(0.04, 0.05, 20), matBoquilla);
-  boquilla.rotation.x = Math.PI; boquilla.position.y = 0.025;
-  const ventilador = new Mesh(new CylinderGeometry(0.07, 0.07, 0.03, 24), matMaquina);
-  ventilador.rotation.x = Math.PI / 2; ventilador.position.set(0, 0.2, 0.125);
-  const brillo = new PointLight(0xffffff, 0.8, 0.7);
-  brillo.position.y = 0.02;
-  cabezal.add(bloque, calentador, boquilla, ventilador, brillo);
-  escena.add(mesa, maquina, cabezal);
+  const api = { capas: CAPAS, alCambiarCapa: null, alCambiarCabezal: null };
+  // El modelo está en /assets/, una carpeta arriba de este archivo una vez construido (/build/)
+  const aqui = import.meta.url;
+  api.cargado = new GLTFLoader().loadAsync(new URL('../assets/u1.glb', aqui).href).then((gltf) => {
+    const modelo = gltf.scene;
+    const pieza = (n) => modelo.getObjectByName(n);
+    modelo.traverse((o) => {
+      if (!o.isMesh) return;
+      const m = o.material;
+      if (m.name === 'vidrio') { m.depthWrite = false; m.side = DoubleSide; m.roughness = 0.05; }
+      if (m.name === 'led') { matLed = m; m.emissive = new Color(0xffffff); }
+      if (m.name === 'pantalla') { matPantalla = m; m.emissive = new Color(0x000000); }
+    });
+    // Cubo: cada parte con el material de su filamento, recortado a la altura de la boquilla
+    const cubo = { cubo_cuerpo: 'cuerpo', cubo_bordes: 'bordes', cubo_terminal: 'terminal', cubo_cursor: 'cursor', cubo_lineas: 'lineas', cubo_pistas: 'pistas' };
+    for (const [n, m] of Object.entries(cubo)) { const o = pieza(n); o.material = mats[m]; mesa.add(o); }
+    mesa.add(pieza('cama'), pieza('cama_soporte'), halo);
+    halo.position.y = 0.002;
+    portico.add(pieza('viga'), pieza('viga_extremos'));
+    carro.add(pieza('carro'));
+    // Un cabezal de plantilla y tres copias, cada uno con la banda de su color
+    const plantilla = new Group();
+    for (const n of ['cabezal_cuerpo', 'cabezal_banda', 'cabezal_ventilador', 'cabezal_bloque', 'cabezal_boquilla']) plantilla.add(pieza(n));
+    for (let i = 0; i < 4; i++) {
+      const c = i === 0 ? plantilla : plantilla.clone();
+      const banda = c.getObjectByName('cabezal_banda');
+      banda.material = new MeshStandardMaterial({ color: colores[i], roughness: 0.45, emissive: new Color(0x000000) });
+      bandas.push(banda.material);
+      cabezales.push(c);
+    }
+    escena.add(modelo, mesa, portico, carro, tapa, ...cabezales);
+    listo = true;
+    tema();
+    encuadra();
+    arranca();
+  });
 
   function tema() {
-    const acento = leeColor('--acento');
-    const suaveC = leeColor('--suave');
-    const tinta = leeColor('--tinta');
-    matPieza.color.copy(acento);
-    matLinea.color.copy(acento).lerp(new Color(0xffffff), 0.55);
-    brillo.color.copy(acento);
-    matCama.color.copy(suaveC).lerp(tinta, 0.12);
-    matMaquina.color.copy(tinta).lerp(suaveC, 0.35);
+    const acento = leeColor('--acento', '#2467ad');
+    const suaveC = leeColor('--suave', '#eef3f8');
+    colores[1].copy(acento);
+    mats.bordes.color.copy(acento); mats.terminal.color.copy(acento); mats.cursor.color.copy(acento);
+    bandas[1]?.color.copy(acento);
+    contraluz.color.copy(acento);
+    halo.material.color.copy(acento);
     cielo.groundColor.copy(suaveC);
+    if (matPantalla) matPantalla.emissive.copy(acento).multiplyScalar(0.35);
     pinta();
   }
 
@@ -143,73 +139,143 @@ export function crearTaller(contenedor, { estatico = false } = {}) {
     ancho = contenedor.clientWidth || 1; alto = contenedor.clientHeight || 1;
     render.setSize(ancho, alto, false);
     camara.aspect = ancho / alto;
-    camara.fov = camara.aspect < 1 ? 30 / Math.max(camara.aspect, 0.6) : 30;
     camara.updateProjectionMatrix();
     pinta();
   }
 
   // Estado de la impresión
-  let progreso = 0; // 0 a 1
-  let objetivo = 0;
-  let angulo = 0;
+  let progreso = 0; let objetivo = 0; let anim = null;
   let capaMostrada = -1;
-  let anim = null;
-  const api = { capas: CAPAS, alCambiarCapa: null };
+  let montado = 0; // cabezal en el carro (-1: ninguno)
+  let avisado = -2;
+  let cambio = null; // pasos del cambio de cabezal en curso
+  const pos = { x: -LADO, z: LADO }; // carro y pórtico
+  let recorrido = 0; // dónde va la boquilla en el contorno
+  let fin = 0; // 0 a 1 después de la última capa
+  let camK = 0;
 
-  function coloca(t) {
-    const p = Math.min(1, Math.max(0, progreso));
-    const tCapa = Math.max(0.004, p);
-    const y = CAMA / 2 + tCapa * ALTO;
-    corte.constant = p >= 1 ? 10 : y;
-    // Contorno de la capa actual: la línea brillante y el recorrido de la boquilla
-    for (let j = 0; j <= LADOS; j++) {
-      const a = (j / LADOS) * Math.PI * 2; const r = radio(tCapa, a) + 0.004;
-      puntos[j * 3] = Math.cos(a) * r; puntos[j * 3 + 1] = y; puntos[j * 3 + 2] = Math.sin(a) * r;
+  // Arma los pasos para dejar el cabezal montado en su lugar y recoger el siguiente
+  function planeaCambio(desde, hasta) {
+    const pasos = [];
+    if (desde >= 0) {
+      pasos.push({ x: DX[desde], z: ZD, dur: 0.5 });
+      pasos.push({ dur: 0.18, accion: () => { montado = -1; } });
     }
-    anillo.geometry.attributes.position.needsUpdate = true;
-    anillo.visible = p > 0.002 && p < 1;
-    const imprimiendo = p > 0.002 && p < 1;
-    let x; let z; let yCabezal;
-    if (imprimiendo) {
-      const r = radio(tCapa, angulo);
-      x = Math.cos(angulo) * r; z = Math.sin(angulo) * r; yCabezal = y;
+    if (hasta >= 0) {
+      pasos.push({ x: DX[hasta], z: ZD, dur: desde >= 0 ? 0.42 : 0.55 });
+      pasos.push({ dur: 0.18, accion: () => { montado = hasta; } });
+      pasos.push({ imprime: true, dur: 0.45 });
     } else {
-      // Estacionado: a un lado y arriba
-      x = 1.05; z = 0; yCabezal = p >= 1 ? ALTO + 0.35 : 0.35;
+      pasos.push({ x: REPOSO.x, z: REPOSO.z, dur: 0.7 });
     }
-    // La cama se mueve en Z y el cabezal en X, como una impresora de cama móvil
-    const k = imprimiendo ? 1 : Math.min(1, t * 3);
-    mesa.position.z += (-z - mesa.position.z) * k;
-    cabezal.position.x += (x - cabezal.position.x) * k;
-    cabezal.position.y += (yCabezal - cabezal.position.y) * k;
-    cabezal.position.z = 0;
-    ejeX.position.set(0, cabezal.position.y + 0.2, 0);
-    brillo.intensity = imprimiendo ? 0.8 : 0;
-    const n = Math.round(p * CAPAS);
+    return { pasos, i: 0, t: 0, x0: pos.x, z0: pos.z };
+  }
+
+  function avanza(dt, tiempo) {
+    const h = Math.min(1, Math.max(0, progreso));
+    const terminado = h >= 0.999;
+    const deseado = terminado ? -1 : herramientaEn(h);
+    const punto = contorno(recorrido);
+
+    if (estatico) {
+      // Sin movimiento: cada cabezal en su sitio y la pieza en el estado que toca
+      montado = deseado; cambio = null; fin = terminado ? 1 : 0;
+      if (montado >= 0) { pos.x = punto[0]; pos.z = punto[1]; } else { pos.x = REPOSO.x; pos.z = REPOSO.z; }
+    } else {
+      fin = Math.min(1, Math.max(0, fin + (terminado ? dt : -dt * 2) / 1.4));
+      if (!cambio && deseado !== montado) cambio = planeaCambio(montado, deseado);
+      if (cambio) {
+        const paso = cambio.pasos[cambio.i];
+        cambio.t += dt;
+        const f = suave(0, 1, cambio.t / paso.dur);
+        if (paso.imprime) { pos.x = mezcla(cambio.x0, punto[0], f); pos.z = mezcla(cambio.z0, punto[1], f); }
+        else if (paso.x !== undefined) { pos.x = mezcla(cambio.x0, paso.x, f); pos.z = mezcla(cambio.z0, paso.z, f); }
+        if (cambio.t >= paso.dur) {
+          paso.accion?.();
+          cambio.x0 = pos.x; cambio.z0 = pos.z; cambio.t = 0; cambio.i++;
+          if (cambio.i >= cambio.pasos.length) cambio = null;
+        }
+      } else if (montado >= 0) {
+        recorrido += dt * 1.9;
+        const p = contorno(recorrido);
+        pos.x = p[0]; pos.z = p[1];
+      }
+    }
+
+    // Cama, corte y capa en curso
+    const camaY = HN - h - BAJADA * suave(0, 1, fin);
+    mesa.position.y = camaY;
+    const imprimiendo = h > 0.001 && !terminado;
+    corte.constant = terminado ? 100 : HN;
+    tapa.visible = imprimiendo;
+    tapa.position.y = HN - 0.003;
+    const activo = montado >= 0 ? montado : deseado >= 0 ? deseado : 0;
+    tapa.material.color.copy(colores[0]).lerp(colores[activo], 0.55);
+    tapa.material.emissive.copy(colores[activo]).multiplyScalar(imprimiendo && montado >= 0 && !cambio ? 0.25 : 0.05);
+
+    // Pórtico, carro y cabezales (los que no están montados esperan en el muelle)
+    portico.position.set(0, ZG, pos.z);
+    carro.position.set(pos.x, ZG, pos.z);
+    cabezales.forEach((c, i) => {
+      if (i === montado) c.position.set(pos.x, HN, pos.z);
+      else c.position.set(DX[i], HN + 0.05, ZD);
+    });
+    const trabajando = imprimiendo && montado >= 0 && !cambio;
+    brillo.color.copy(colores[activo]);
+    brillo.intensity = trabajando ? 1.6 + Math.sin(tiempo * 23) * 0.3 : 0;
+    brillo.position.set(pos.x, HN + 0.03, pos.z);
+    bandas.forEach((m, i) => m.emissive.copy(colores[i]).multiplyScalar(i === montado ? 0.45 : 0));
+
+    // Al terminar: las pistas brillan, el cursor parpadea y aparece un halo
+    const f = suave(0, 1, fin);
+    mats.pistas.emissive.copy(colores[1]).multiplyScalar(0.9 * f);
+    mats.terminal.emissive.copy(colores[1]).multiplyScalar(0.35 * f);
+    const parpadeo = estatico ? 1 : Math.sin(tiempo * 5.5) > 0 ? 1 : 0;
+    mats.cursor.emissive.copy(colores[1]).multiplyScalar(f * parpadeo * 1.2);
+    halo.material.opacity = 0.35 * f;
+    if (matLed) matLed.emissiveIntensity = 0.7 + 0.3 * f;
+
+    // Contraluz de acento que gira alrededor de la pieza
+    const g = estatico ? 2.2 : tiempo * 0.45;
+    contraluz.position.set(Math.sin(g) * 3.2, camaY + 1.6, Math.cos(g) * 3.2 - 0.6);
+    contraluz.intensity = 14 + 26 * f;
+
+    // Cámara: de la impresora entera a la vista isométrica del logo
+    const meta = suave(0, 1, 0.78 * h + 0.22 * fin);
+    camK = estatico ? meta : camK + (meta - camK) * Math.min(1, dt * 2.5);
+    const k = camK;
+    const angosto = Math.max(0.62, Math.min(1, camara.aspect));
+    const lejos = 17.5 / angosto; const cerca = 3.5 / Math.max(0.8, angosto);
+    const dist = Math.exp(mezcla(Math.log(lejos), Math.log(cerca), k));
+    const vaiven = estatico ? 0 : Math.sin(tiempo * 0.33) * 0.12 * (1 - 0.6 * k);
+    const az = mezcla(0.6, Math.PI / 4, k) + vaiven;
+    const el = mezcla(0.17, 0.4, k) + (estatico ? 0 : Math.sin(tiempo * 0.21) * 0.02);
+    const mira = new Vector3(0, mezcla(4.05, camaY + 0.5, k), mezcla(0, 0, k));
+    camara.position.set(mira.x + Math.sin(az) * Math.cos(el) * dist, mira.y + Math.sin(el) * dist, mira.z + Math.cos(az) * Math.cos(el) * dist);
+    camara.lookAt(mira);
+
+    const n = Math.round(h * CAPAS);
     if (n !== capaMostrada) { capaMostrada = n; api.alCambiarCapa?.(n); }
+    const visible = terminado ? -1 : montado;
+    if (visible !== avisado && (!cambio || terminado)) { avisado = visible; api.alCambiarCabezal?.(visible); }
   }
 
   let reloj = performance.now();
   let tiempo = 0;
   function pinta() {
+    if (!listo) return;
     const ahora = performance.now();
     const dt = Math.min(0.05, (ahora - reloj) / 1000);
     reloj = ahora; tiempo += dt;
     if (anim) {
       const f = Math.min(1, (ahora - anim.inicio) / anim.duracion);
-      progreso = anim.desde + (anim.hasta - anim.desde) * (1 - (1 - f) ** 3);
-      if (f >= 1) { const fin = anim.fin; anim = null; fin?.(); }
+      progreso = anim.desde + (anim.hasta - anim.desde) * (1 - (1 - f) ** 2);
+      if (f >= 1) { const alFin = anim.fin; anim = null; alFin?.(); }
     } else {
-      progreso += (objetivo - progreso) * Math.min(1, dt * 6);
+      progreso += (objetivo - progreso) * Math.min(1, dt * 5);
       if (Math.abs(objetivo - progreso) < 0.0005) progreso = objetivo;
     }
-    if (!estatico) angulo += dt * 3.2;
-    coloca(dt);
-    // La cámara se mece un poco alrededor de la impresora
-    const giro = estatico ? 0.5 : 0.5 + Math.sin(tiempo * 0.25) * 0.35;
-    const dist = 6.4;
-    camara.position.set(Math.sin(giro) * dist, 2.9, Math.cos(giro) * dist);
-    camara.lookAt(0, 0.95, 0);
+    avanza(dt, tiempo);
     render.render(escena, camara);
   }
 
@@ -222,20 +288,17 @@ export function crearTaller(contenedor, { estatico = false } = {}) {
     pinta();
     if (!estatico) pedido = requestAnimationFrame(bucle);
   }
-  const arranca = () => { if (!pedido && !estatico) { reloj = performance.now(); pedido = requestAnimationFrame(bucle); } };
+  function arranca() { if (listo && !pedido && !estatico) { reloj = performance.now(); pedido = requestAnimationFrame(bucle); } }
   new IntersectionObserver(([x]) => { visible = x.isIntersecting; if (visible) arranca(); }).observe(contenedor);
   document.addEventListener('visibilitychange', arranca);
   new ResizeObserver(encuadra).observe(contenedor);
 
   api.tema = tema;
   api.progreso = (p) => { objetivo = Math.min(1, Math.max(0, p)); if (estatico) { progreso = objetivo; pinta(); } };
-  api.animaHasta = (p, ms, fin) => {
-    if (estatico) { api.progreso(p); fin?.(); return; }
-    anim = { desde: progreso, hasta: p, inicio: performance.now(), duracion: ms, fin: () => { objetivo = p; fin?.(); } };
+  api.animaHasta = (p, ms, alFin) => {
+    if (estatico) { api.progreso(p); alFin?.(); return; }
+    anim = { desde: progreso, hasta: p, inicio: performance.now(), duracion: ms, fin: () => { objetivo = p; alFin?.(); } };
     arranca();
   };
-  tema();
-  encuadra();
-  arranca();
   return api;
 }

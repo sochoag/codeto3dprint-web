@@ -109,7 +109,12 @@ const conScroll = matchMedia('(min-width: 861px)').matches && !sinMovimiento.mat
 const empezar = () => import('./taller3d.js').then(({ crearTaller }) => {
   const escena = crearTaller($('.lienzo', taller), { estatico: sinMovimiento.matches });
   if (!escena) return; // sin WebGL: se queda la imagen del cubo
+  return escena.cargado.then(() => escena);
+}).then((escena) => {
+  if (!escena) return;
   $('.capa-total', taller).textContent = escena.capas;
+  const cabezal = $('.cabezal-n', taller);
+  escena.alCambiarCabezal = (i) => { if (cabezal) cabezal.textContent = i >= 0 ? `T${i}` : '—'; };
   const capa = $('.capa-n', taller);
   escena.alCambiarCapa = (n) => { capa.textContent = n; taller.classList.toggle('terminado', n >= escena.capas); };
   taller.classList.add('listo');
@@ -130,7 +135,7 @@ const empezar = () => import('./taller3d.js').then(({ crearTaller }) => {
       sigue();
     });
   } else {
-    escena.animaHasta(1, 9000);
+    escena.animaHasta(1, 16000);
   }
 }).catch(() => { /* si falla la carga, se queda la imagen */ });
 if (document.readyState === 'complete') empezar();

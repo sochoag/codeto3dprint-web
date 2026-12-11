@@ -5,7 +5,8 @@ Landing page de [codeto3dprint.cloud](https://codeto3dprint.cloud): granja de im
 ## Cómo está organizado
 
 - `sitio/plantilla.html`: la página completa, en español e inglés a la vez. Cada texto se escribe como `{{texto en español::text in English}}`.
-- `sitio/src/`: estilos (`estilos.css`), comportamiento (`main.js`) y la impresora 3D de la portada (`taller3d.js`, con Three.js).
+- `sitio/src/`: estilos (`estilos.css`), comportamiento (`main.js`) y la animación 3D de la portada (`taller3d.js`, con Three.js).
+- `sitio/modelos/snapmaker-u1.sculta`: el modelo de la portada (una Snapmaker U1 con sus cuatro cabezales y el cubo de codeto3Dprint), escrito con [Sculta](https://github.com/wrong-nebula/sculta). `npm run modelos` lo convierte en `sitio/estaticos/assets/u1.glb`; hay que correrlo después de cambiar el modelo y antes de `npm run build`. Las piezas que se mueven tienen nombre propio en el archivo (cama, viga, carro, cabezal, cubo) y `taller3d.js` las busca por ese nombre.
 - `sitio/estaticos/`: imágenes, fuentes, `404.html`, `robots.txt` y `sitemap.xml`. Se copian tal cual.
 - `public/`: el sitio ya construido, con `/` en español y `/en/` en inglés. Es lo que sirve el VPS, así que se sube a git. No se edita a mano.
 - `docker-compose.yml`, `nginx.conf`: nginx detrás de Traefik. Al desplegar, el servidor descarga la rama `main` y sirve `public/`.

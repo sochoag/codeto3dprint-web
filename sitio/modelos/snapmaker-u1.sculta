@@ -1,0 +1,108 @@
+# Escena de la portada: una Snapmaker U1 (CoreXY con 4 cabezales intercambiables) y el cubo de codeto3Dprint.
+# 1 unidad = 100 mm. Z hacia arriba. Las piezas que se mueven tienen el origen en su punto de trabajo:
+# la cama en su superficie, la viga y el carro en su centro, el cabezal en la punta de la boquilla y el cubo en su base.
+# Para regenerar estaticos/assets/u1.glb: npm run modelos
+
+W = 5.84
+D = 4.99
+H = 7.3
+zp = 1.1
+hn = 4.6
+zg = hn + 0.88
+yd = 1.95
+px = W / 2 - 0.11
+py = D / 2 - 0.11
+
+# ---------- Estructura fija ----------
+base = box(W, D, zp, z0=0) | bevel(vertical, 0.18, segs=3)
+  | mat("blanco", color=(0.93, 0.94, 0.95), roughness=0.45)
+pantalla = box(1.3, 0.04, 0.55, at=(1.55, -D / 2, 0.58))
+  | mat("pantalla", color=(0.05, 0.07, 0.09), emissive=(0.2, 0.45, 0.7), emissive_strength=0.6, roughness=0.2)
+postes = box(0.22, 0.22, H - zp, at=[(-px, -py, 0), (px, -py, 0), (-px, py, 0), (px, py, 0)], z0=zp)
+  | mat("gris", color=(0.22, 0.23, 0.25), metallic=0.6, roughness=0.4)
+techo = box(W, 0.22, 0.22, at=[(0, -py, 0), (0, py, 0)], z0=H - 0.22)
+  | add(box(0.22, D, 0.22, at=[(-px, 0, 0), (px, 0, 0)], z0=H - 0.22))
+  | mat("blanco", color=(0.93, 0.94, 0.95), roughness=0.45)
+vidrios = box(0.03, D - 0.44, H - zp - 0.22, at=[(-(W / 2 - 0.08), 0, 0), (W / 2 - 0.08, 0, 0)], z0=zp)
+  | add(box(W - 0.44, 0.03, H - zp - 0.22, at=(0, D / 2 - 0.08, 0), z0=zp))
+  | mat("vidrio", color=(0.75, 0.85, 0.95), alpha=0.14, roughness=0.05)
+rieles = box(0.09, D - 0.6, 0.09, at=[(-2.6, 0, zg), (2.6, 0, zg)])
+  | mat("metal", color=(0.7, 0.72, 0.75), metallic=0.9, roughness=0.3)
+husillos = cyl(0.04, H - zp - 0.4, at=[(-1.95, 1.8, 0), (1.95, 1.8, 0)], z0=zp + 0.1)
+  | add(cyl(0.028, H - zp - 0.4, at=[(-1.6, 1.8, 0), (1.6, 1.8, 0)], z0=zp + 0.1))
+  | mat("metal", color=(0.7, 0.72, 0.75), metallic=0.9, roughness=0.3)
+muelle = box(3.6, 0.12, 0.1, at=(0, yd + 0.32, hn + 0.5))
+  | add(box(0.12, 0.34, 0.06, at=[(-1.2 + 0.8 * i, yd + 0.12, hn + 0.47) for i in range(4)]))
+  | add(box(3.6, 0.55, 0.05, at=(0, yd, hn - 0.42)))
+  | mat("gris", color=(0.22, 0.23, 0.25), metallic=0.6, roughness=0.4)
+limpiadores = box(0.3, 0.06, 0.08, at=[(-1.2 + 0.8 * i, yd - 0.18, hn - 0.36) for i in range(4)])
+  | mat("caucho", color=(0.85, 0.45, 0.15), roughness=0.8)
+luz = box(4.8, 0.06, 0.05, at=(0, -D / 2 + 0.3, H - 0.3))
+  | mat("led", color=(1, 1, 1), emissive=(1, 1, 1), emissive_strength=3.0)
+
+# ---------- Cama (sube y baja en Z) ----------
+cama = box(3.1, 3.1, 0.06, z0=-0.06) | bevel(vertical, 0.08, segs=2)
+  | mat("pei", color=(0.16, 0.16, 0.17), roughness=0.85)
+cama_soporte = box(2.7, 2.7, 0.1, z0=-0.18)
+  | add(box(0.25, 2.2, 0.1, at=[(-1.6, 0.9, 0), (1.6, 0.9, 0)], z0=-0.18))
+  | mat("metal", color=(0.7, 0.72, 0.75), metallic=0.9, roughness=0.3)
+
+# ---------- Viga X (se mueve en Y) y carro ----------
+viga = cyl(0.035, 5.1, axis=x, at=[(0, -0.09, 0), (0, 0.09, 0)])
+  | mat("carbono", color=(0.08, 0.08, 0.09), roughness=0.35)
+viga_extremos = box(0.24, 0.42, 0.2, at=[(-2.6, 0, 0), (2.6, 0, 0)])
+  | mat("gris", color=(0.22, 0.23, 0.25), metallic=0.6, roughness=0.4)
+carro = box(0.46, 0.3, 0.2) | bevel(vertical, 0.04)
+  | mat("gris", color=(0.22, 0.23, 0.25), metallic=0.6, roughness=0.4)
+
+# ---------- Cabezal (origen en la punta de la boquilla) ----------
+cabezal_cuerpo = box(0.56, 0.46, 0.64, z0=0.15) | bevel(vertical, 0.07, segs=2)
+  | mat("blanco", color=(0.93, 0.94, 0.95), roughness=0.45)
+cabezal_banda = box(0.44, 0.03, 0.08, at=(0, -0.235, 0.7))
+  | mat("banda", color=(0.2, 0.6, 0.9), emissive=(0.2, 0.6, 0.9), emissive_strength=1.0)
+cabezal_ventilador = cyl(0.16, 0.03, axis=y, at=(0, -0.235, 0.42))
+  | cut(cyl(0.05, 0.1, axis=y, at=(0, -0.235, 0.42)))
+  | mat("gris", color=(0.22, 0.23, 0.25), metallic=0.6, roughness=0.4)
+cabezal_bloque = box(0.2, 0.16, 0.08, z0=0.065)
+  | mat("metal", color=(0.7, 0.72, 0.75), metallic=0.9, roughness=0.3)
+cabezal_boquilla = cone(0.012, 0.05, 0.07) | align_z0(0)
+  | mat("oro", color=(0.83, 0.66, 0.22), metallic=0.9, roughness=0.3)
+
+# ---------- Cubo de codeto3Dprint (100 mm, origen en la base) ----------
+c = 1.0
+e = 0.05
+q = c / 2 - e / 2 + 0.004
+zt = c - e + 0.008
+cubo_cuerpo = box(c, c, c, z0=0)
+  | mat("blanco", color=(0.97, 0.98, 0.99), roughness=0.5)
+# Bordes gruesos del logo (color de acento)
+cubo_bordes = box(e, e, c, at=[(-q, -q, 0), (q, -q, 0), (-q, q, 0), (q, q, 0)], z0=0)
+  | add(box(c + 0.008, e, e, at=[(0, -q, e / 2 - 0.004), (0, q, e / 2 - 0.004), (0, -q, zt + e / 2 - 0.004), (0, q, zt + e / 2 - 0.004)]))
+  | add(box(e, c + 0.008, e, at=[(-q, 0, e / 2 - 0.004), (q, 0, e / 2 - 0.004), (-q, 0, zt + e / 2 - 0.004), (q, 0, zt + e / 2 - 0.004)]))
+  | mat("acento", color=(0.2, 0.62, 0.9), roughness=0.4)
+# Símbolo de terminal ">" en la cara frontal (dos trazos a 44 grados)
+cubo_terminal = box(0.42, 0.012, 0.09) | rot(0, 44, 0) | move(-0.131, -0.5, 0.592)
+  | add(box(0.42, 0.012, 0.09) | rot(0, -44, 0) | move(-0.131, -0.5, 0.3615))
+  | mat("acento", color=(0.2, 0.62, 0.9), roughness=0.4)
+# Guion bajo del cursor (parpadea en la animación)
+cubo_cursor = box(0.25, 0.012, 0.078, at=(0.168, -0.5, 0.254))
+  | mat("cursor", color=(0.2, 0.62, 0.9), emissive=(0.2, 0.62, 0.9), emissive_strength=0.5, roughness=0.4)
+# Líneas de capa en la cara derecha
+cubo_lineas = box(0.012, 0.84, 0.016, at=[(0.5, 0, 0.08 + i * 0.0235) for i in range(36)])
+  | mat("marino", color=(0.2, 0.32, 0.47), roughness=0.5)
+# Pistas del circuito en la cara superior (cuadro de 100 x 100 sobre la cara)
+def p(u, v) = ((u / 100 - 0.5) * 0.92, (0.5 - v / 100) * 0.92, c + 0.004)
+cubo_pistas = tube([p(50, 8), p(50, 22), p(44, 28), p(44, 38)], r=0.009)
+  | add(tube([p(22, 14), p(30, 22), p(30, 36), p(36, 42)], r=0.009))
+  | add(tube([p(78, 14), p(70, 22), p(70, 36), p(64, 42)], r=0.009))
+  | add(tube([p(8, 34), p(20, 34), p(28, 42), p(38, 46)], r=0.009))
+  | add(tube([p(92, 34), p(80, 34), p(72, 42), p(62, 46)], r=0.009))
+  | add(tube([p(8, 58), p(22, 58), p(30, 52), p(40, 52)], r=0.009))
+  | add(tube([p(92, 58), p(78, 58), p(70, 52), p(60, 52)], r=0.009))
+  | add(tube([p(16, 82), p(28, 70), p(38, 64), p(44, 58)], r=0.009))
+  | add(tube([p(84, 82), p(72, 70), p(62, 64), p(56, 58)], r=0.009))
+  | add(tube([p(50, 92), p(50, 78), p(56, 72), p(56, 64)], r=0.009))
+  | add(tube([p(34, 92), p(34, 80), p(42, 72)], r=0.009))
+  | add(tube([p(66, 92), p(66, 80), p(60, 74)], r=0.009))
+  | add(pipe(0.026, 0.012, 0.016, segs=20, at=[p(44, 38), p(36, 42), p(64, 42), p(38, 46), p(62, 46), p(40, 52), p(60, 52), p(44, 58), p(56, 58), p(56, 64), p(42, 72), p(60, 74)]))
+  | mat("marino", color=(0.2, 0.32, 0.47), roughness=0.5)
