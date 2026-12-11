@@ -1,4 +1,5 @@
-// Portada 3D: una Snapmaker U1 (cuatro cabezales que se cambian solos) imprime el cubo de codeto3Dprint.
+// Portada 3D: una Snapmaker U1 (cuatro cabezales que se cambian solos) imprime el cubo de codeto3Dprint
+// con los colores de su logo (versión clara u oscura, según el tema).
 // El modelo sale de sitio/modelos/snapmaker-u1.sculta (npm run modelos genera estaticos/assets/u1.glb).
 // Aquí solo se anima: la cama baja capa por capa, el carro va al muelle a cambiar de cabezal según el color,
 // las luces siguen al tema y la cámara pasa de ver la impresora entera a la vista del logo.
@@ -17,8 +18,14 @@ const REPOSO = { x: 0, z: -1.1 }; // donde espera el carro sin cabezal
 const LADO = 0.46; // medio lado del recorrido de la boquilla sobre el cubo
 const BAJADA = 0.6; // al terminar, la cama baja un poco para mostrar la pieza
 
-// Qué cabezal imprime a cada altura (estilizado): T0 blanco, T1 acento, T2 azul marino, T3 gris oscuro.
-const TURNOS = [[0, 0], [0.1, 1], [0.24, 3], [0.38, 0], [0.5, 1], [0.64, 3], [0.78, 0], [0.9, 1], [0.985, 2]];
+// Colores del logo, en su versión clara y oscura: T0 las caras, T1 la tinta (contorno y ">_"),
+// T2 las líneas finas (circuito y capas). T3 queda en el muelle con el azul del texto "3Dprint".
+const PALETAS = {
+  claro: ['#fbfcfd', '#142c46', '#1d3a5c', '#2467ad'],
+  oscuro: ['#1a1c1f', '#36bdeb', '#2b8db4', '#8a929c'],
+};
+// Qué cabezal imprime a cada altura (estilizado): caras, contorno y líneas se turnan; al final, el circuito.
+const TURNOS = [[0, 0], [0.1, 1], [0.24, 2], [0.38, 0], [0.5, 1], [0.64, 2], [0.78, 0], [0.9, 1], [0.985, 2]];
 const herramientaEn = (h) => { let t = 0; for (const [desde, i] of TURNOS) if (h >= desde) t = i; return t; };
 
 const suave = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -57,16 +64,17 @@ export function crearTaller(contenedor, { estatico = false } = {}) {
   const brillo = new PointLight(0xffffff, 0, 1.4, 2);
   escena.add(cielo, sol, techo, contraluz, brillo);
 
-  // Colores de los cuatro filamentos; T1 sigue al acento del tema
-  const colores = [new Color('#f1f4f8'), new Color('#2467ad'), new Color('#13305e'), new Color('#30353e')];
+  // Colores de los cuatro filamentos: los pone tema() según la versión clara u oscura del logo
+  const colores = PALETAS.claro.map((c) => new Color(c));
+  let oscuro = false;
   const corte = new Plane(new Vector3(0, -1, 0), 100); // solo se ve lo que ya está por debajo de la boquilla
   const matCubo = (i, extra = {}) => new MeshStandardMaterial({ color: colores[i], roughness: 0.55, metalness: 0.02, clippingPlanes: [corte], ...extra });
   const mats = {
     cuerpo: matCubo(0, { side: DoubleSide }),
-    bordes: matCubo(1),
+    bordes: matCubo(1, { emissive: new Color(0x000000) }),
     terminal: matCubo(1, { emissive: new Color(0x000000) }),
-    cursor: matCubo(1, { emissive: new Color(0x000000) }),
-    lineas: matCubo(3),
+    cursor: matCubo(1, { emissive: new Color(0x000000), transparent: true }),
+    lineas: matCubo(2, { emissive: new Color(0x000000) }),
     pistas: matCubo(2, { emissive: new Color(0x000000) }),
   };
   // La capa que se está imprimiendo, del color del cabezal montado
@@ -130,9 +138,18 @@ export function crearTaller(contenedor, { estatico = false } = {}) {
   function tema() {
     const acento = leeColor('--acento', '#2467ad');
     const suaveC = leeColor('--suave', '#eef3f8');
-    colores[1].copy(acento);
-    mats.bordes.color.copy(acento); mats.terminal.color.copy(acento); mats.cursor.color.copy(acento);
-    bandas[1]?.color.copy(acento);
+    const hsl = {}; suaveC.getHSL(hsl);
+    oscuro = hsl.l < 0.4;
+    (oscuro ? PALETAS.oscuro : PALETAS.claro).forEach((c, i) => colores[i].set(c));
+    // En la versión oscura la tinta es el acento del tema, como en el logo
+    if (oscuro) colores[1].copy(acento);
+    mats.cuerpo.color.copy(colores[0]);
+    for (const m of [mats.bordes, mats.terminal, mats.cursor]) m.color.copy(colores[1]);
+    for (const m of [mats.lineas, mats.pistas]) m.color.copy(colores[2]);
+    bandas.forEach((m, i) => m.color.copy(colores[i]));
+    // En la versión oscura el contorno brilla un poco, como el neón del logo
+    mats.bordes.emissive.copy(colores[1]).multiplyScalar(oscuro ? 0.35 : 0);
+    mats.lineas.emissive.copy(colores[2]).multiplyScalar(oscuro ? 0.2 : 0);
     contraluz.color.copy(acento);
     halo.material.color.copy(acento);
     cielo.groundColor.copy(suaveC);
@@ -234,10 +251,13 @@ export function crearTaller(contenedor, { estatico = false } = {}) {
 
     // Al terminar: las pistas brillan, el cursor parpadea y aparece un halo
     const f = suave(0, 1, fin);
-    mats.pistas.emissive.copy(colores[1]).multiplyScalar(0.9 * f);
-    mats.terminal.emissive.copy(colores[1]).multiplyScalar(0.35 * f);
+    const luz = oscuro ? 1 : 0.15; // el azul marino de la versión clara casi no brilla
+    mats.pistas.emissive.copy(oscuro ? colores[1] : colores[2]).multiplyScalar((oscuro ? 0.2 : 0) + 0.9 * f * luz);
+    mats.terminal.emissive.copy(colores[1]).multiplyScalar((oscuro ? 0.35 : 0) + 0.35 * f * luz);
     const parpadeo = estatico ? 1 : Math.sin(tiempo * 5.5) > 0 ? 1 : 0;
-    mats.cursor.emissive.copy(colores[1]).multiplyScalar(f * parpadeo * 1.2);
+    mats.cursor.emissive.copy(colores[1]).multiplyScalar((oscuro ? 0.35 : 0) + f * parpadeo * 1.2 * luz);
+    // En la versión clara el cursor parpadea apagándose, porque la tinta oscura no brilla
+    mats.cursor.opacity = oscuro ? 1 : 1 - 0.85 * f * (1 - parpadeo);
     halo.material.opacity = 0.35 * f;
     if (matLed) matLed.emissiveIntensity = 0.7 + 0.3 * f;
 
