@@ -40,6 +40,8 @@ export default defineConfig({
   base: './',
   publicDir: 'estaticos',
   plugins: [plantilla()],
+  // Nombre del modelo 3D: en la vista previa va en base64 dentro de un .txt
+  define: { __MODELO__: JSON.stringify(vistaPrevia ? 'u1.glb.txt' : 'u1.glb') },
   build: {
     outDir: resolve(import.meta.dirname, 'public'),
     emptyOutDir: true,

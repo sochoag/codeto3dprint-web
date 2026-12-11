@@ -85,9 +85,15 @@ export function crearTaller(contenedor, { estatico = false } = {}) {
   let listo = false;
 
   const api = { capas: CAPAS, alCambiarCapa: null, alCambiarCabezal: null };
-  // El modelo está en /assets/, una carpeta arriba de este archivo una vez construido (/build/)
+  // El modelo está en /assets/, una carpeta arriba de este archivo una vez construido (/build/).
+  // En la vista previa va como texto en base64 (u1.glb.txt), porque ahí no se pueden servir archivos .glb.
   const aqui = import.meta.url;
-  api.cargado = new GLTFLoader().loadAsync(new URL('../assets/u1.glb', aqui).href).then((gltf) => {
+  const archivo = typeof __MODELO__ === 'string' ? __MODELO__ : 'u1.glb';
+  api.cargado = fetch(new URL(`../assets/${archivo}`, aqui).href).then((r) => {
+    if (!r.ok) throw new Error(`No se pudo cargar el modelo (${r.status})`);
+    if (!archivo.endsWith('.txt')) return r.arrayBuffer();
+    return r.text().then((t) => Uint8Array.from(atob(t.trim()), (c) => c.charCodeAt(0)).buffer);
+  }).then((datos) => new GLTFLoader().parseAsync(datos, '')).then((gltf) => {
     const modelo = gltf.scene;
     const pieza = (n) => modelo.getObjectByName(n);
     modelo.traverse((o) => {
