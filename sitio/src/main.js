@@ -105,7 +105,6 @@ ajustaFlotante();
 
 /* Portada 3D: se carga aparte para que el resto de la página no espere a Three.js */
 const taller = $('.taller');
-const conScroll = matchMedia('(min-width: 861px)').matches && !sinMovimiento.matches;
 const empezar = () => import('./taller3d.js').then(({ crearTaller }) => {
   const escena = crearTaller($('.lienzo', taller), { estatico: sinMovimiento.matches });
   if (!escena) return; // sin WebGL: se queda la imagen del cubo
@@ -120,23 +119,7 @@ const empezar = () => import('./taller3d.js').then(({ crearTaller }) => {
   taller.classList.add('listo');
   addEventListener('cambio-tema', () => escena.tema());
   if (sinMovimiento.matches) { escena.progreso(1); return; }
-  if (conScroll) {
-    portada.classList.add('con-scroll');
-    // De 0 a 1 mientras la portada fija recorre su altura extra
-    const lee = () => {
-      const r = portada.getBoundingClientRect();
-      const recorrido = portada.offsetHeight - innerHeight;
-      return Math.min(1, Math.max(0, -r.top / Math.max(1, recorrido * 0.85)));
-    };
-    // Arranca con unas capas impresas para que se entienda de inmediato
-    escena.animaHasta(0.12, 1400, () => {
-      const sigue = () => escena.progreso(Math.max(0.12, lee()));
-      addEventListener('scroll', sigue, { passive: true });
-      sigue();
-    });
-  } else {
-    escena.animaHasta(1, 16000);
-  }
+  escena.animaHasta(1, 5000); // se arma sola, sin bajar la página
 }).catch(() => { /* si falla la carga, se queda la imagen */ });
 if (document.readyState === 'complete') empezar();
 else addEventListener('load', empezar, { once: true });

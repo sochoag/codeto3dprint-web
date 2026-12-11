@@ -38,7 +38,7 @@
 <body>
 <a class="saltar" href="#contenido">{{Saltar al contenido::Skip to content}}</a>
 <header class="cabecera"><div class="w">
-<a class="marca" href="./" aria-label="codeto3Dprint, {{inicio::home}}">codeto<b>3Dprint</b></a>
+<a class="marca" href="./" aria-label="codeto3Dprint, {{inicio::home}}"><img class="logo logo-claro" src="{{R}}assets/logo-claro.webp" width="34" height="40" alt=""><img class="logo logo-oscuro" src="{{R}}assets/logo-oscuro.webp" width="34" height="40" alt=""><span>codeto<b>3Dprint</b></span></a>
 <nav id="menu" aria-label="{{Principal::Main}}">
 <a href="#servicios">{{Servicios::Services}}</a>
 <a href="#trabajos">{{Trabajos::Work}}</a>
@@ -53,7 +53,7 @@
 </div></header>
 
 <main id="contenido">
-<!-- 1. Portada: la pieza se imprime capa por capa mientras bajas -->
+<!-- 1. Portada: la pieza se imprime capa por capa sola al cargar -->
 <section class="portada" aria-labelledby="titulo">
 <div class="fijo"><div class="w portada-rejilla">
 <div class="portada-texto">
@@ -70,7 +70,6 @@
 <picture><source srcset="{{R}}assets/cube-dark.webp" media="(prefers-color-scheme: dark)"><img class="respaldo" src="{{R}}assets/cube-light.webp" width="760" height="900" alt=""></picture>
 <div class="lienzo"></div>
 <p class="capa"><span>{{Capa::Layer}}</span> <b class="capa-n">0</b>/<span class="capa-total">0</span> · <span>{{Cabezal::Tool}}</span> <b class="cabezal-n">T0</b></p>
-<p class="baja">{{Baja para imprimir::Scroll to print}}</p>
 </div>
 </div></div>
 </section>
@@ -104,9 +103,9 @@
 <section id="videos" class="videos"><div class="w">
 <h2>{{La granja en video::The farm on video}}</h2>
 <ul class="reels">
-<li><button type="button" class="reel" data-reel="DXnSMEkjcWK"><span class="play" aria-hidden="true"></span><b>{{Ilusión de color::Color illusion}}</b><span>{{Ver video::Watch video}}</span></button></li>
-<li><button type="button" class="reel" data-reel="DXAeUt_hCld"><span class="play" aria-hidden="true"></span><b>{{Tejer con 3D::Knitting with 3D}}</b><span>{{Ver video::Watch video}}</span></button></li>
-<li><button type="button" class="reel" data-reel="DWuXK1wjaf7"><span class="play" aria-hidden="true"></span><b>{{Origami en impresión 3D::3D printed origami}}</b><span>{{Ver video::Watch video}}</span></button></li>
+<li><button type="button" class="reel" data-reel="DXnSMEkjcWK"><img class="miniatura" src="{{R}}assets/reels/DXnSMEkjcWK.webp" width="540" height="959" loading="lazy" alt=""><span class="play" aria-hidden="true"></span><b>{{Ilusión de color::Color illusion}}</b><span>{{Ver video::Watch video}}</span></button></li>
+<li><button type="button" class="reel" data-reel="DXAeUt_hCld"><img class="miniatura" src="{{R}}assets/reels/DXAeUt_hCld.webp" width="540" height="959" loading="lazy" alt=""><span class="play" aria-hidden="true"></span><b>{{Tejer con 3D::Knitting with 3D}}</b><span>{{Ver video::Watch video}}</span></button></li>
+<li><button type="button" class="reel" data-reel="DWuXK1wjaf7"><img class="miniatura" src="{{R}}assets/reels/DWuXK1wjaf7.webp" width="540" height="959" loading="lazy" alt=""><span class="play" aria-hidden="true"></span><b>{{Origami en impresión 3D::3D printed origami}}</b><span>{{Ver video::Watch video}}</span></button></li>
 </ul>
 <p class="mas">{{El video se abre desde Instagram. Más en::Videos load from Instagram. More on}} <a href="https://www.instagram.com/codeto3dprint/" target="_blank" rel="noopener">Instagram</a> {{y::and}} <a href="https://www.tiktok.com/@codeto3dprint" target="_blank" rel="noopener">TikTok</a>.</p>
 </div></section>

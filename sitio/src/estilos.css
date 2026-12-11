@@ -39,6 +39,11 @@ section{padding:clamp(3.5rem,8vw,6rem) 0}
 .cabecera{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--fondo) 86%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid color-mix(in srgb,var(--regla) 60%,transparent)}
 .cabecera .w{display:flex;align-items:center;gap:1rem;padding-top:.8rem;padding-bottom:.8rem}
 .marca{font-weight:300;font-size:1.4rem;color:var(--tinta);text-decoration:none}
+.cabecera .marca{display:inline-flex;align-items:center;gap:.55rem}
+.logo{height:2.1rem;width:auto;display:block}
+.logo-oscuro{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .logo-oscuro{display:block}:root:not([data-theme=light]) .logo-claro{display:none}}
+:root[data-theme=dark] .logo-oscuro{display:block}:root[data-theme=dark] .logo-claro{display:none}
 .marca b{font-weight:700;color:var(--acento)}
 #menu{margin-left:auto;display:flex;align-items:center;gap:1.5rem}
 #menu a{color:var(--tinta);text-decoration:none}
@@ -53,22 +58,17 @@ section{padding:clamp(3.5rem,8vw,6rem) 0}
 
 /* 1. Portada */
 .portada{padding:0;position:relative}
-.portada.con-scroll{height:240vh}
 .fijo{min-height:calc(100svh - 4.2rem);display:flex;align-items:center;padding:2rem 0}
-.con-scroll .fijo{position:sticky;top:4.2rem}
 .portada-rejilla{width:100%;display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(1.5rem,4vw,4rem);align-items:center}
 .taller{position:relative;aspect-ratio:1/1;max-height:calc(100svh - 8rem);width:100%;border-radius:1.75rem;overflow:hidden;background:radial-gradient(90% 70% at 50% 75%,color-mix(in srgb,var(--acento) 14%,var(--suave)),var(--suave))}
 .taller .respaldo{position:absolute;inset:12% 18%;width:64%;height:76%;object-fit:contain;transition:opacity .6s}
 .taller .lienzo{position:absolute;inset:0}
 .taller .lienzo canvas{display:block;width:100%!important;height:100%!important}
 .taller.listo .respaldo{opacity:0}
-.capa,.baja{position:absolute;margin:0;font-size:.9rem;color:var(--apagado);opacity:0;transition:opacity .4s}
+.capa{position:absolute;margin:0;font-size:.9rem;color:var(--apagado);opacity:0;transition:opacity .4s}
 .capa{left:1.25rem;top:1rem;font-variant-numeric:tabular-nums}
 .capa b{color:var(--acento);font-weight:500}
-.baja{right:1.25rem;bottom:1rem}
 .taller.listo .capa{opacity:1}
-.con-scroll .taller.listo .baja{opacity:1}
-.con-scroll .taller.listo.terminado .baja{opacity:0}
 
 /* 2. Cifras */
 .cifras{padding:2.5rem 0;border-block:1px solid var(--regla)}
@@ -104,6 +104,11 @@ section{padding:clamp(3.5rem,8vw,6rem) 0}
 .reel{position:relative;width:100%;aspect-ratio:9/14;border:0;border-radius:1.25rem;padding:1.5rem;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:.25rem;text-align:left;cursor:pointer;color:#fff;font:400 1rem Jost,system-ui,sans-serif;background:linear-gradient(160deg,#2d5688,#0b1729)}
 .reels li:nth-child(2) .reel{background:linear-gradient(160deg,#1ea3d4,#0b3a5c)}
 .reels li:nth-child(3) .reel{background:linear-gradient(160deg,#4b93da,#14304f)}
+.reel{overflow:hidden}
+.reel .miniatura{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reel::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#000b,#0000 45%)}
+.reel b,.reel span:last-child{position:relative;z-index:1}
+.reel .play{z-index:1;background:#0006}
 .reel b{font-size:1.4rem;font-weight:500}
 .reel span:last-child{opacity:.8}
 .play{position:absolute;top:50%;left:50%;width:4.5rem;height:4.5rem;margin:-2.25rem 0 0 -2.25rem;border-radius:50%;background:#fff3;backdrop-filter:blur(4px);transition:transform .2s}

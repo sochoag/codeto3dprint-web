@@ -25,7 +25,9 @@ const PALETAS = {
   oscuro: ['#1a1c1f', '#36bdeb', '#2b8db4', '#8a929c'],
 };
 // Qué cabezal imprime a cada altura (estilizado): caras, contorno y líneas se turnan; al final, el circuito.
-const TURNOS = [[0, 0], [0.1, 1], [0.24, 2], [0.38, 0], [0.5, 1], [0.64, 2], [0.78, 0], [0.9, 1], [0.985, 2]];
+// La animación dura unos 5 s: tres colores, dos cambios de cabezal
+const TURNOS = [[0, 0], [0.34, 1], [0.68, 2]];
+const RAPIDEZ = 0.6; // acorta cada cambio de cabezal
 const herramientaEn = (h) => { let t = 0; for (const [desde, i] of TURNOS) if (h >= desde) t = i; return t; };
 
 const suave = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -181,15 +183,15 @@ export function crearTaller(contenedor, { estatico = false } = {}) {
   function planeaCambio(desde, hasta) {
     const pasos = [];
     if (desde >= 0) {
-      pasos.push({ x: DX[desde], z: ZD, dur: 0.5 });
-      pasos.push({ dur: 0.18, accion: () => { montado = -1; } });
+      pasos.push({ x: DX[desde], z: ZD, dur: (0.5) * RAPIDEZ });
+      pasos.push({ dur: (0.18) * RAPIDEZ, accion: () => { montado = -1; } });
     }
     if (hasta >= 0) {
-      pasos.push({ x: DX[hasta], z: ZD, dur: desde >= 0 ? 0.42 : 0.55 });
-      pasos.push({ dur: 0.18, accion: () => { montado = hasta; } });
-      pasos.push({ imprime: true, dur: 0.45 });
+      pasos.push({ x: DX[hasta], z: ZD, dur: (desde >= 0 ? 0.42 : 0.55) * RAPIDEZ });
+      pasos.push({ dur: (0.18) * RAPIDEZ, accion: () => { montado = hasta; } });
+      pasos.push({ imprime: true, dur: (0.45) * RAPIDEZ });
     } else {
-      pasos.push({ x: REPOSO.x, z: REPOSO.z, dur: 0.7 });
+      pasos.push({ x: REPOSO.x, z: REPOSO.z, dur: (0.7) * RAPIDEZ });
     }
     return { pasos, i: 0, t: 0, x0: pos.x, z0: pos.z };
   }
