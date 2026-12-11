@@ -167,13 +167,21 @@ select,input,textarea{border-radius:.75rem}
 .x{position:absolute;top:1rem;right:1rem;width:2.5rem;height:2.5rem;border:0;border-radius:99px;background:var(--soft);color:var(--ink);font:400 1.6rem/1 Jost,sans-serif;cursor:pointer}
 body:has(dialog[open]){overflow:hidden}
 
+.menu{display:none}
+@media (max-width:760px){
+ header{position:relative}
+ .menu{display:grid;place-items:center;width:2.5rem;height:2.5rem;padding:0;border:0;border-radius:99px;background:var(--soft);color:var(--ink);cursor:pointer;margin-left:-.75rem}
+ header nav.open{display:flex;flex-direction:column;gap:0;position:absolute;left:0;right:0;top:100%;margin:0;padding:.25rem clamp(1.25rem,4vw,3rem) 1rem;background:var(--bg);box-shadow:0 10px 18px #0002;z-index:20}
+ header nav.open a{padding:.8rem 0;font-size:1.15rem;border-bottom:1px solid var(--soft)}
+}
 </style>
 </head>
 <body>
 <header><div class="w"><span class="brand">codeto<b>3Dprint</b></span>
-<nav><a href="#videos">Videos</a><a href="#trabajos"><span lang="es">Trabajos</span><span lang="en">Work</span></a><a href="#servicios"><span lang="es">Servicios</span><span lang="en">Services</span></a><a href="#materiales"><span lang="es">Materiales</span><span lang="en">Materials</span></a><a href="#proceso"><span lang="es">Cómo funciona</span><span lang="en">How it works</span></a><a href="#preguntas"><span lang="es">Preguntas</span><span lang="en">FAQ</span></a><a href="#cotizar"><span lang="es">Cotizar</span><span lang="en">Quote</span></a></nav>
+<nav id="menu"><a href="#videos">Videos</a><a href="#trabajos"><span lang="es">Trabajos</span><span lang="en">Work</span></a><a href="#servicios"><span lang="es">Servicios</span><span lang="en">Services</span></a><a href="#materiales"><span lang="es">Materiales</span><span lang="en">Materials</span></a><a href="#proceso"><span lang="es">Cómo funciona</span><span lang="en">How it works</span></a><a href="#preguntas"><span lang="es">Preguntas</span><span lang="en">FAQ</span></a><a href="#cotizar"><span lang="es">Cotizar</span><span lang="en">Quote</span></a></nav>
 <button class="theme" type="button" aria-label="Cambiar tema / Toggle theme"><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
 <button class="lang" type="button" aria-label="Cambiar idioma / Switch language"><span lang="es">English</span><span lang="en">Español</span></button>
+<button class="menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menú / Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div></header>
 <main>
 <div class="w hero">
@@ -227,6 +235,11 @@ body:has(dialog[open]){overflow:hidden}
   var m=[en?'Hi, I would like a quote.':'Hola, quiero una cotización.',(en?'Service: ':'Servicio: ')+v('servicio'),(en?'Use: ':'Uso: ')+v('uso'),(en?'I have: ':'Tengo: ')+v('archivo'),(en?'Quantity: ':'Cantidad: ')+f.elements.cantidad.value];
   var i=f.elements.idea.value.trim();if(i)m.push((en?'Details: ':'Detalles: ')+i);
   window.open('https://wa.me/593992731459?text='+encodeURIComponent(m.join('\n')),'_blank','noopener')};
+ var mb=document.querySelector('.menu'),nv=document.getElementById('menu');
+ function cierra(){nv.classList.remove('open');mb.setAttribute('aria-expanded','false')}
+ mb.onclick=function(){mb.setAttribute('aria-expanded',nv.classList.toggle('open'))};
+ nv.addEventListener('click',function(e){if(e.target.closest('a'))cierra()});
+ addEventListener('keydown',function(e){if(e.key==='Escape')cierra()});
 })();
 </script>
 </body></html>
