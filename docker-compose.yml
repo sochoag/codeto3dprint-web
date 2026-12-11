@@ -1,6 +1,6 @@
 services:
   fetch:
-    image: alpine/git:latest
+    image: alpine/git:2.56.1
     entrypoint: ["sh", "-c"]
     command:
       - "rm -rf /tmp/new && git clone --depth 1 https://github.com/sochoag/codeto3dprint-web /tmp/new && find /repo -mindepth 1 -delete && cp -a /tmp/new/. /repo/"
@@ -8,7 +8,7 @@ services:
       - repo:/repo
 
   web:
-    image: nginx:alpine
+    image: nginx:1.30-alpine
     restart: unless-stopped
     depends_on:
       fetch:
@@ -22,6 +22,11 @@ services:
       - traefik.http.routers.codeto3dprint.entrypoints=websecure
       - traefik.http.routers.codeto3dprint.tls.certresolver=letsencrypt
       - traefik.http.services.codeto3dprint.loadbalancer.server.port=80
+      # www.codeto3dprint.cloud redirige de forma permanente (301) al dominio sin www.
+      - traefik.http.middlewares.www-a-raiz.redirectregex.regex=^https://www\.codeto3dprint\.cloud/(.*)
+      - traefik.http.middlewares.www-a-raiz.redirectregex.replacement=https://codeto3dprint.cloud/$${1}
+      - traefik.http.middlewares.www-a-raiz.redirectregex.permanent=true
+      - traefik.http.routers.codeto3dprint.middlewares=www-a-raiz
 
 volumes:
   repo:
