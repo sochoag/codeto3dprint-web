@@ -384,6 +384,6 @@ body:has(dialog[open]){overflow:hidden}
 /* v4.3: legibilidad en móvil sobre los fondos ilustrados */
 @media (max-width:860px){
  .cifras,#preguntas{--velo:color-mix(in srgb,var(--fondo) 70%,transparent)}
- :is(.cifras,#servicios,#videos,#trabajos,#empresas,#materiales,#preguntas) :is(h2,.w>p,.entrada,.antetitulo,summary),
- .cifras li>*{text-shadow:0 0 4px var(--fondo),0 0 10px var(--fondo),0 0 18px var(--fondo)}
 }
+:is(.cifras,#servicios,#videos,#trabajos,#empresas,#materiales,#preguntas) :is(h2,.w>p,.entrada,.antetitulo,summary),
+.cifras li>*{text-shadow:0 0 4px var(--fondo),0 0 10px var(--fondo),0 0 18px var(--fondo)}
