@@ -359,3 +359,24 @@ body:has(dialog[open]){overflow:hidden}
 .cifras,#servicios,#videos,#trabajos,#empresas,#materiales,#preguntas{
  background:linear-gradient(var(--fondo),transparent 3rem calc(100% - 3rem),var(--fondo)),linear-gradient(var(--velo),var(--velo)),var(--f) center top/100% auto repeat-y;
  background-color:var(--fondo)}
+/* Modo oscuro: versiones nocturnas de los mismos fondos, con un velo leve para que los dibujos se vean */
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--velo:color-mix(in srgb,var(--fondo) 25%,transparent);
+ --f-cielo:url(/assets/mundo/fo_cielo_d-1344.webp);--f-taller:url(/assets/mundo/fo_taller_d-1344.webp);
+ --f-bodega:url(/assets/mundo/fo_bodega_d-1344.webp);--f-materiales:url(/assets/mundo/fo_materiales_d-1344.webp)}}
+:root[data-theme=dark]{--velo:color-mix(in srgb,var(--fondo) 25%,transparent);
+ --f-cielo:url(/assets/mundo/fo_cielo_d-1344.webp);--f-taller:url(/assets/mundo/fo_taller_d-1344.webp);
+ --f-bodega:url(/assets/mundo/fo_bodega_d-1344.webp);--f-materiales:url(/assets/mundo/fo_materiales_d-1344.webp)}
+@media (max-width:1100px) and (max-resolution:1.5dppx){
+ @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--f-cielo:url(/assets/mundo/fo_cielo_d-960.webp);--f-taller:url(/assets/mundo/fo_taller_d-960.webp);--f-bodega:url(/assets/mundo/fo_bodega_d-960.webp);--f-materiales:url(/assets/mundo/fo_materiales_d-960.webp)}}
+ :root[data-theme=dark]{--f-cielo:url(/assets/mundo/fo_cielo_d-960.webp);--f-taller:url(/assets/mundo/fo_taller_d-960.webp);--f-bodega:url(/assets/mundo/fo_bodega_d-960.webp);--f-materiales:url(/assets/mundo/fo_materiales_d-960.webp)}}
+@media (max-width:860px){
+ @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--velo:color-mix(in srgb,var(--fondo) 40%,transparent);--f-cielo:url(/assets/mundo/fo_cielo_m-756.webp);--f-taller:url(/assets/mundo/fo_taller_m-756.webp);--f-bodega:url(/assets/mundo/fo_bodega_m-756.webp);--f-materiales:url(/assets/mundo/fo_materiales_m-756.webp)}}
+ :root[data-theme=dark]{--velo:color-mix(in srgb,var(--fondo) 40%,transparent);--f-cielo:url(/assets/mundo/fo_cielo_m-756.webp);--f-taller:url(/assets/mundo/fo_taller_m-756.webp);--f-bodega:url(/assets/mundo/fo_bodega_m-756.webp);--f-materiales:url(/assets/mundo/fo_materiales_m-756.webp)}}
+@media (max-width:860px) and (max-resolution:1.5dppx){
+ @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--f-cielo:url(/assets/mundo/fo_cielo_m-540.webp);--f-taller:url(/assets/mundo/fo_taller_m-540.webp);--f-bodega:url(/assets/mundo/fo_bodega_m-540.webp);--f-materiales:url(/assets/mundo/fo_materiales_m-540.webp)}}
+ :root[data-theme=dark]{--f-cielo:url(/assets/mundo/fo_cielo_m-540.webp);--f-taller:url(/assets/mundo/fo_taller_m-540.webp);--f-bodega:url(/assets/mundo/fo_bodega_m-540.webp);--f-materiales:url(/assets/mundo/fo_materiales_m-540.webp)}}
+
+/* Celular: el texto de la portada cae sobre la ciudad ilustrada, así que va en un panel de vidrio para que se lea */
+@media (max-width:860px){
+ .portada-texto{background:color-mix(in srgb,var(--fondo) 80%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:1.5rem;padding:1.25rem 1.25rem 1rem;box-shadow:0 10px 30px var(--sombra)}
+}
