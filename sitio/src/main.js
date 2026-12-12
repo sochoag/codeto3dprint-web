@@ -119,7 +119,7 @@ const empezar = () => import('./taller3d.js').then(({ crearTaller }) => {
   taller.classList.add('listo');
   addEventListener('cambio-tema', () => escena.tema());
   if (sinMovimiento.matches) { escena.progreso(1); return; }
-  escena.animaHasta(1, 5000); // se arma sola, sin bajar la página
+  escena.animaHasta(1, 10000); // se arma sola, sin bajar la página
 }).catch(() => { /* si falla la carga, se queda la imagen */ });
 if (document.readyState === 'complete') empezar();
 else addEventListener('load', empezar, { once: true });

@@ -25,7 +25,7 @@ const PALETAS = {
   oscuro: ['#1a1c1f', '#36bdeb', '#2b8db4', '#8a929c'],
 };
 // Qué cabezal imprime a cada altura (estilizado): caras, contorno y líneas se turnan; al final, el circuito.
-// La animación dura unos 5 s: tres colores, dos cambios de cabezal
+// La animación dura unos 10 s: tres colores, dos cambios de cabezal
 const TURNOS = [[0, 0], [0.34, 1], [0.68, 2]];
 const RAPIDEZ = 0.6; // acorta cada cambio de cabezal
 // Materiales del cuerpo de la impresora que se desvanecen cuando la cámara entra a ver la pieza
