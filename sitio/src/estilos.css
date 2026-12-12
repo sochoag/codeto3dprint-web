@@ -333,3 +333,29 @@ body:has(dialog[open]){overflow:hidden}
  *,*::before,*::after{transition:none!important}
  .js .aparece{opacity:1;transform:none}
 }
+
+/* Fondos de las secciones del medio, para que la página no quede en blanco entre la portada y Cotiza tu pieza.
+   Cada fondo se repite hacia abajo sin costura (su borde de abajo se funde con el de arriba). Un velo del color
+   del tema los aclara para que el texto se lea, y cada sección empieza y termina en el color del tema, así una
+   sección pasa a la siguiente sin cortes. En modo oscuro el velo es casi opaco: solo se adivinan los dibujos. */
+:root{--velo:color-mix(in srgb,var(--fondo) 30%,transparent);
+ --f-cielo:url(/assets/mundo/f_cielo_d-1344.webp);--f-taller:url(/assets/mundo/f_taller_d-1344.webp);
+ --f-bodega:url(/assets/mundo/f_bodega_d-1344.webp);--f-materiales:url(/assets/mundo/f_materiales_d-1344.webp)}
+@media (max-width:1100px) and (max-resolution:1.5dppx){:root{
+ --f-cielo:url(/assets/mundo/f_cielo_d-960.webp);--f-taller:url(/assets/mundo/f_taller_d-960.webp);
+ --f-bodega:url(/assets/mundo/f_bodega_d-960.webp);--f-materiales:url(/assets/mundo/f_materiales_d-960.webp)}}
+@media (max-width:860px){:root{--velo:color-mix(in srgb,var(--fondo) 45%,transparent);
+ --f-cielo:url(/assets/mundo/f_cielo_m-756.webp);--f-taller:url(/assets/mundo/f_taller_m-756.webp);
+ --f-bodega:url(/assets/mundo/f_bodega_m-756.webp);--f-materiales:url(/assets/mundo/f_materiales_m-756.webp)}}
+@media (max-width:860px) and (max-resolution:1.5dppx){:root{
+ --f-cielo:url(/assets/mundo/f_cielo_m-540.webp);--f-taller:url(/assets/mundo/f_taller_m-540.webp);
+ --f-bodega:url(/assets/mundo/f_bodega_m-540.webp);--f-materiales:url(/assets/mundo/f_materiales_m-540.webp)}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--velo:color-mix(in srgb,var(--fondo) 88%,transparent)}}
+:root[data-theme=dark]{--velo:color-mix(in srgb,var(--fondo) 88%,transparent)}
+.cifras,#servicios,#trabajos,#preguntas{--f:var(--f-cielo)}
+#videos{--f:var(--f-taller)}
+#empresas{--f:var(--f-bodega)}
+#materiales{--f:var(--f-materiales)}
+.cifras,#servicios,#videos,#trabajos,#empresas,#materiales,#preguntas{
+ background:linear-gradient(var(--fondo),transparent 3rem calc(100% - 3rem),var(--fondo)),linear-gradient(var(--velo),var(--velo)),var(--f) center top/100% auto repeat-y;
+ background-color:var(--fondo)}
