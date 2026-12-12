@@ -392,10 +392,10 @@ body:has(dialog[open]){overflow:hidden}
 #cotizador{--f-modal:url(/assets/mundo/modal_dia.webp)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) #cotizador{--f-modal:url(/assets/mundo/modal_noche.webp)}}
 :root[data-theme=dark] #cotizador{--f-modal:url(/assets/mundo/modal_noche.webp)}
-.cabecera{--p:clamp(1.25rem,4vw,2.25rem);position:relative;margin:calc(var(--p)*-1) calc(var(--p)*-1) 1.25rem;padding:var(--p) clamp(9rem,36%,15rem) 1.25rem var(--p);min-height:clamp(9.5rem,24vw,12rem);border-radius:1.5rem 1.5rem 0 0;overflow:hidden;background:linear-gradient(transparent 55%,var(--fondo)),var(--f-modal) right center/cover no-repeat}
-.cabecera h2{margin-right:0}
-.cabecera p{color:var(--apagado);margin:0}
-.cabecera :is(h2,p){position:relative;text-shadow:0 0 4px var(--fondo),0 0 10px var(--fondo),0 0 18px var(--fondo)}
+.cab-modal{--p:clamp(1.25rem,4vw,2.25rem);position:relative;margin:calc(var(--p)*-1) calc(var(--p)*-1) 1.25rem;padding:var(--p) clamp(9rem,36%,15rem) 1.25rem var(--p);min-height:clamp(9.5rem,24vw,12rem);border-radius:1.5rem 1.5rem 0 0;overflow:hidden;background:linear-gradient(transparent 55%,var(--fondo)),var(--f-modal) right center/cover no-repeat}
+.cab-modal h2{margin-right:0}
+.cab-modal p{color:var(--apagado);margin:0}
+.cab-modal :is(h2,p){position:relative;text-shadow:0 0 4px var(--fondo),0 0 10px var(--fondo),0 0 18px var(--fondo)}
 .m-modal{position:absolute;right:clamp(4.5rem,17%,8rem);bottom:.25rem;width:clamp(5.5rem,17vw,8rem)}
 #cotizador .cerrar{z-index:1;box-shadow:0 2px 8px var(--sombra)}
 
