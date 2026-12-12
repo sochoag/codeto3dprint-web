@@ -34,7 +34,8 @@ const herramientaEn = (h) => { let t = 0; for (const [desde, i] of TURNOS) if (h
 
 const suave = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 const mezcla = (a, b, t) => a + (b - a) * t;
-const leeColor = (v, porDefecto) => new Color(getComputedStyle(document.documentElement).getPropertyValue(v).trim() || porDefecto);
+// Lee los colores del contenedor: así la portada puede pasar la impresora a su versión de noche sin cambiar el resto de la página
+const leeColor = (el, v, porDefecto) => new Color(getComputedStyle(el).getPropertyValue(v).trim() || porDefecto);
 
 // Punto del contorno de la capa: un cuadrado recorrido a velocidad constante
 function contorno(s) {
@@ -149,8 +150,8 @@ export function crearTaller(contenedor, { estatico = false } = {}) {
   });
 
   function tema() {
-    const acento = leeColor('--acento', '#2467ad');
-    const suaveC = leeColor('--suave', '#eef3f8');
+    const acento = leeColor(contenedor, '--acento', '#2467ad');
+    const suaveC = leeColor(contenedor, '--suave', '#eef3f8');
     const hsl = {}; suaveC.getHSL(hsl);
     oscuro = hsl.l < 0.4;
     (oscuro ? PALETAS.oscuro : PALETAS.claro).forEach((c, i) => colores[i].set(c));
