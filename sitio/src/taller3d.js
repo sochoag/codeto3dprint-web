@@ -10,11 +10,11 @@ import {
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 const CAPAS = 500; // 100 mm a 0,2 mm por capa
-const HN = 4.6; // altura de la punta de la boquilla (1 unidad = 100 mm)
-const ZG = HN + 0.88; // altura del pórtico
-const ZD = -1.95; // fila del muelle de cabezales, al fondo
-const DX = [-1.2, -0.4, 0.4, 1.2]; // un lugar en el muelle por cabezal
-const REPOSO = { x: 0, z: -1.1 }; // donde espera el carro sin cabezal
+const HN = 2.95; // altura de la punta de la boquilla (1 unidad = 100 mm)
+const ZG = HN + 0.62; // altura del pórtico
+const ZD = -1.75; // fila del muelle de cabezales, al fondo
+const DX = [-0.9, -0.3, 0.3, 0.9]; // un lugar en el muelle por cabezal
+const REPOSO = { x: 0, z: -1.0 }; // donde espera el carro sin cabezal
 const LADO = 0.46; // medio lado del recorrido de la boquilla sobre el cubo
 const BAJADA = 0.6; // al terminar, la cama baja un poco para mostrar la pieza
 
@@ -28,6 +28,8 @@ const PALETAS = {
 // La animación dura unos 5 s: tres colores, dos cambios de cabezal
 const TURNOS = [[0, 0], [0.34, 1], [0.68, 2]];
 const RAPIDEZ = 0.6; // acorta cada cambio de cabezal
+// Materiales del cuerpo de la impresora que se desvanecen cuando la cámara entra a ver la pieza
+const DESVANECE = ['carcasa', 'interior', 'aro', 'tornillo', 'marco', 'vidrio', 'tirador', 'logo', 'pantalla', 'led'];
 const herramientaEn = (h) => { let t = 0; for (const [desde, i] of TURNOS) if (h >= desde) t = i; return t; };
 
 const suave = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -61,7 +63,7 @@ export function crearTaller(contenedor, { estatico = false } = {}) {
   const sol = new DirectionalLight(0xffffff, 2.2);
   sol.position.set(6, 11, 8);
   const techo = new PointLight(0xffffff, 18, 0, 2);
-  techo.position.set(0, 6.7, 1.4);
+  techo.position.set(0, 5.6, 0.6);
   const contraluz = new PointLight(0xffffff, 0, 0, 2);
   const brillo = new PointLight(0xffffff, 0, 1.4, 2);
   escena.add(cielo, sol, techo, contraluz, brillo);
@@ -92,6 +94,8 @@ export function crearTaller(contenedor, { estatico = false } = {}) {
   const cabezales = [];
   const bandas = [];
   let matLed = null; let matPantalla = null;
+  const filamentos = []; // las cuatro bobinas, cada una del color de su cabezal
+  const carcasa = []; // cuerpo, puerta y frente: se desvanecen cuando la cámara se acerca a la pieza
   let listo = false;
 
   const api = { capas: CAPAS, alCambiarCapa: null, alCambiarCabezal: null };
@@ -112,17 +116,24 @@ export function crearTaller(contenedor, { estatico = false } = {}) {
       if (m.name === 'vidrio') { m.depthWrite = false; m.side = DoubleSide; m.roughness = 0.05; }
       if (m.name === 'led') { matLed = m; m.emissive = new Color(0xffffff); }
       if (m.name === 'pantalla') { matPantalla = m; m.emissive = new Color(0x000000); }
+      if (m.name.startsWith('filamento_')) filamentos[+m.name.slice(10)] = m;
+      if (DESVANECE.includes(m.name) && !carcasa.some((c) => c.m === m)) {
+        m.transparent = true;
+        carcasa.push({ m, base: m.opacity });
+      }
     });
+    // Cada pieza móvil va a su grupo según el comienzo del nombre (cama*, viga*, carro*, cabezal_*)
+    const empieza = (p) => [...modelo.children].filter((o) => o.name.startsWith(p));
     // Cubo: cada parte con el material de su filamento, recortado a la altura de la boquilla
     const cubo = { cubo_cuerpo: 'cuerpo', cubo_bordes: 'bordes', cubo_terminal: 'terminal', cubo_cursor: 'cursor', cubo_lineas: 'lineas', cubo_pistas: 'pistas' };
     for (const [n, m] of Object.entries(cubo)) { const o = pieza(n); o.material = mats[m]; mesa.add(o); }
-    mesa.add(pieza('cama'), pieza('cama_soporte'), halo);
+    mesa.add(...empieza('cama'), halo);
     halo.position.y = 0.002;
-    portico.add(pieza('viga'), pieza('viga_extremos'));
-    carro.add(pieza('carro'));
+    portico.add(...empieza('viga'));
+    carro.add(...empieza('carro'));
     // Un cabezal de plantilla y tres copias, cada uno con la banda de su color
     const plantilla = new Group();
-    for (const n of ['cabezal_cuerpo', 'cabezal_banda', 'cabezal_ventilador', 'cabezal_bloque', 'cabezal_boquilla']) plantilla.add(pieza(n));
+    plantilla.add(...empieza('cabezal_'));
     for (let i = 0; i < 4; i++) {
       const c = i === 0 ? plantilla : plantilla.clone();
       const banda = c.getObjectByName('cabezal_banda');
@@ -149,6 +160,7 @@ export function crearTaller(contenedor, { estatico = false } = {}) {
     for (const m of [mats.bordes, mats.terminal, mats.cursor]) m.color.copy(colores[1]);
     for (const m of [mats.lineas, mats.pistas]) m.color.copy(colores[2]);
     bandas.forEach((m, i) => m.color.copy(colores[i]));
+    filamentos.forEach((m, i) => m && m.color.copy(colores[i]));
     // En la versión oscura el contorno brilla un poco, como el neón del logo
     mats.bordes.emissive.copy(colores[1]).multiplyScalar(oscuro ? 0.35 : 0);
     mats.lineas.emissive.copy(colores[2]).multiplyScalar(oscuro ? 0.2 : 0);
@@ -277,10 +289,13 @@ export function crearTaller(contenedor, { estatico = false } = {}) {
     const dist = Math.exp(mezcla(Math.log(lejos), Math.log(cerca), k));
     const vaiven = estatico ? 0 : Math.sin(tiempo * 0.33) * 0.12 * (1 - 0.6 * k);
     const az = mezcla(0.6, Math.PI / 4, k) + vaiven;
-    const el = mezcla(0.17, 0.4, k) + (estatico ? 0 : Math.sin(tiempo * 0.21) * 0.02);
-    const mira = new Vector3(0, mezcla(4.05, camaY + 0.5, k), mezcla(0, 0, k));
+    const el = mezcla(0.3, 0.4, k) + (estatico ? 0 : Math.sin(tiempo * 0.21) * 0.02);
+    const mira = new Vector3(0, mezcla(3.45, camaY + 0.5, k), mezcla(0, 0, k));
     camara.position.set(mira.x + Math.sin(az) * Math.cos(el) * dist, mira.y + Math.sin(el) * dist, mira.z + Math.cos(az) * Math.cos(el) * dist);
     camara.lookAt(mira);
+    // El cuerpo se vuelve casi transparente al acercarse, para ver la pieza a través de la pared
+    const opaco = 1 - 0.88 * suave(0.05, 0.6, k);
+    for (const { m, base } of carcasa) { m.opacity = base * opaco; m.depthWrite = opaco > 0.99 && m.name !== 'vidrio'; }
 
     const n = Math.round(h * CAPAS);
     if (n !== capaMostrada) { capaMostrada = n; api.alCambiarCapa?.(n); }
