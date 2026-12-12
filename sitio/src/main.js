@@ -1,4 +1,4 @@
-// Interacción de la landing "con mundo": navegación en píldora, la hora del día que se arrastra con el sol,
+// Interacción de la landing "con mundo" (el taller en Cuenca): navegación en píldora,
 // titulares por palabra, contadores, mapa de Ecuador, pasos fijados, carrusel de trabajos, cotizador,
 // materiales, videos, visor y la portada 3D (la Snapmaker U1 imprimiendo el cubo de codeto3Dprint).
 const raiz = document.documentElement;
@@ -17,60 +17,9 @@ const ajustaNav = () => nav.classList.toggle('pildora', scrollY > 80);
 addEventListener('scroll', ajustaNav, { passive: true });
 ajustaNav();
 
-/* Hora del día: arrastrar el sol cambia el cielo, la luz del paisaje y, de noche, la impresora */
+/* Portada: el taller con la Snapmaker U1 */
 const portada = $('.portada');
-const sol = $('.sol', portada);
 const taller = $('.taller', portada);
-const HORAS = [ // t, cielo arriba, cielo abajo
-  [0, '#f6b98f', '#fde3cf'], [25, '#7ec3f7', '#cfe8fb'], [50, '#5fb2f2', '#d6ecfb'],
-  [75, '#f29a78', '#f6c9d8'], [90, '#3a2f52', '#6b5a86'], [100, '#1c1726', '#2a2230'],
-];
-const NOMBRES = en ? ['Dawn', 'Morning', 'Noon', 'Sunset', 'Night'] : ['Amanecer', 'Mañana', 'Mediodía', 'Atardecer', 'Noche'];
-const mezclaHex = (a, b, k) => {
-  const x = parseInt(a.slice(1), 16); const y = parseInt(b.slice(1), 16);
-  const c = (s) => Math.round(((x >> s) & 255) + (((y >> s) & 255) - ((x >> s) & 255)) * k);
-  return `rgb(${c(16)},${c(8)},${c(0)})`;
-};
-let escena3d = null;
-let nocheImpresora = false;
-function ponHora(t) {
-  t = limita(t, 0, 100);
-  let i = 0; while (i < HORAS.length - 2 && t > HORAS[i + 1][0]) i++;
-  const [ta, a1, b1] = HORAS[i]; const [tb, a2, b2] = HORAS[i + 1];
-  const k = (t - ta) / (tb - ta);
-  const st = portada.style;
-  st.setProperty('--cielo-a', mezclaHex(a1, a2, k));
-  st.setProperty('--cielo-b', mezclaHex(b1, b2, k));
-  st.setProperty('--sol-x', `${8 + t * 0.84}%`);
-  st.setProperty('--sol-y', `${40 - Math.sin((t / 100) * Math.PI) * 28}%`);
-  const noche = suave(80, 98, t);
-  st.setProperty('--noche', noche.toFixed(3));
-  st.setProperty('--luz', (1 - 0.55 * noche - 0.1 * suave(60, 80, t)).toFixed(3));
-  st.setProperty('--tono', `${(-18 * suave(55, 78, t) * (1 - noche)).toFixed(1)}deg`);
-  sol.classList.toggle('luna', t > 86);
-  raiz.classList.toggle('oscura', t > 86);
-  sol.setAttribute('aria-valuenow', Math.round(t));
-  sol.setAttribute('aria-valuetext', NOMBRES[Math.min(4, Math.round(t / 25))]);
-  const deNoche = t > 86;
-  if (deNoche !== nocheImpresora) {
-    nocheImpresora = deNoche;
-    taller.style.setProperty('--acento', deNoche ? '#36bdeb' : '');
-    taller.style.setProperty('--suave', deNoche ? '#212327' : '');
-    escena3d?.tema();
-  }
-}
-let arrastrando = false;
-const desdePuntero = (e) => { const r = portada.getBoundingClientRect(); ponHora(((e.clientX - r.left) / r.width - 0.08) / 0.84 * 100); };
-sol.addEventListener('pointerdown', (e) => { arrastrando = true; sol.setPointerCapture(e.pointerId); portada.classList.add('movido'); });
-sol.addEventListener('pointermove', (e) => { if (arrastrando) desdePuntero(e); });
-sol.addEventListener('pointerup', () => { arrastrando = false; });
-sol.addEventListener('pointercancel', () => { arrastrando = false; });
-sol.addEventListener('keydown', (e) => {
-  const v = +sol.getAttribute('aria-valuenow');
-  const salto = { ArrowRight: v + 5, ArrowUp: v + 5, ArrowLeft: v - 5, ArrowDown: v - 5, PageUp: v + 25, PageDown: v - 25, Home: 0, End: 100 };
-  if (e.key in salto) { e.preventDefault(); portada.classList.add('movido'); ponHora(salto[e.key]); }
-});
-ponHora(25);
 
 /* Titulares que entran palabra por palabra; el texto completo queda en aria-label */
 const vigiaPalabras = 'IntersectionObserver' in window && !sinMovimiento
@@ -245,8 +194,6 @@ const empezar = () => import('./taller3d.js').then(({ crearTaller }) => {
   return escena.cargado.then(() => escena);
 }).then((escena) => {
   if (!escena) return;
-  escena3d = escena;
-  if (nocheImpresora) escena.tema();
   $('.capa-total', taller).textContent = escena.capas;
   const cabezal = $('.cabezal-n', taller);
   escena.alCambiarCabezal = (i) => { if (cabezal) cabezal.textContent = i >= 0 ? `T${i}` : '—'; };

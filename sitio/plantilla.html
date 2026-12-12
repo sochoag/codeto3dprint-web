@@ -42,7 +42,7 @@
 </div></header>
 
 <main id="contenido">
-<!-- Mascota: el cubo del logo con ojos. ART: cuando haya arte 3D (fieltro o filamento), reemplazar este SVG por imágenes de la misma silueta. -->
+<!-- Mascota: el cubito, el cubo del logo con ojos. ART: assets/art/cubito_*_still.webp (720x720, fondo transparente), impreso en PLA azul #2467ad y blanco con capas visibles. Este SVG es el respaldo mientras no haya arte. -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <symbol id="cubito" viewBox="0 0 120 132">
 <ellipse class="cubito-sombra" cx="60" cy="126" rx="44" ry="6" fill="#14304f" opacity=".16"/>
@@ -61,22 +61,11 @@
 </g>
 </symbol>
 </defs></svg>
-<!-- 1. Portada: una mañana en Cuenca. Arrastra el sol para cambiar la hora. -->
-<section class="portada" aria-labelledby="titulo" style="--t:0">
-<div class="cielo" aria-hidden="true"><div class="estrellas"></div></div>
-<!-- ART: escena ilustrada de Cuenca (montañas, cúpulas azules de la Catedral Nueva, techos de teja). Placeholder en SVG. -->
-<svg class="paisaje" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-<path fill="#a9c9e6" d="M0 250 120 190 230 230 360 150 480 215 600 170 720 120 840 190 960 150 1080 210 1210 140 1330 200 1440 165V420H0Z"/>
-<path fill="#bcdcc0" d="M0 300 160 250 320 285 470 240 640 290 800 245 980 285 1150 240 1300 280 1440 255V420H0Z"/>
-<g fill="#e9dccb"><rect x="1010" y="262" width="150" height="70" rx="6"/><rect x="1180" y="282" width="90" height="50" rx="5"/><rect x="900" y="292" width="90" height="40" rx="5"/></g>
-<g fill="#d9876a"><path d="M1004 266 1085 236 1166 266Z"/><path d="M1176 286 1225 264 1274 286Z"/><path d="M896 296 945 276 994 296Z"/></g>
-<g><rect x="1040" y="226" width="90" height="40" fill="#efe6d9"/><path fill="#6fa3e0" d="M1052 228a33 33 0 0 1 66 0Z"/><path fill="#6fa3e0" d="M1030 246a14 14 0 0 1 28 0Z"/><path fill="#6fa3e0" d="M1112 246a14 14 0 0 1 28 0Z"/><rect x="1082" y="182" width="6" height="16" fill="#efe6d9"/><circle cx="1085" cy="180" r="4" fill="#f1c84b"/></g>
-<path fill="#dfe8d8" d="M0 340 240 320 520 335 800 318 1100 336 1440 322V420H0Z"/>
-<path class="rio" fill="#9fd0ef" d="M0 360C300 346 520 372 760 360S1180 344 1440 356V380C1180 368 980 386 760 380S300 368 0 382Z"/>
-</svg>
+<!-- 1. Portada: el taller de codeto3Dprint en Cuenca, por la mañana, con la U1 imprimiendo. -->
+<section class="portada" aria-labelledby="titulo">
+<!-- ART: assets/art/taller_hero.webp (2400x1350, 16:9) y taller_hero_m.webp (1080x1916, 9:16). El taller en Cuenca con luz de mañana: mesa de madera, estantes con carretes de filamento de colores, piezas impresas, ventana con las cúpulas azules de la Catedral Nueva al fondo. Aire a la izquierda para el texto. Sin la mascota (va aparte, recortada). -->
+<div class="escenario" aria-hidden="true"></div>
 <div class="velo" aria-hidden="true"></div>
-<div class="sol" role="slider" tabindex="0" aria-label="{{Hora del día: arrastra el sol::Time of day: drag the sun}}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25" aria-valuetext="{{Mañana::Morning}}"></div>
-<p class="pista-sol" aria-hidden="true">{{Arrastra el sol::Drag the sun}}</p>
 
 <div class="w portada-rejilla">
 <div class="portada-texto">
@@ -143,7 +132,7 @@
 <article><span class="num">3</span><h3>{{Diseñamos e imprimimos::We design and print}}</h3><p>{{Si hace falta modelar, revisas el diseño antes de imprimir.::If modeling is needed, you review the design before printing.}}</p></article>
 <article><span class="num">4</span><h3>{{Entregamos::We deliver}}</h3><p>{{En Cuenca o con envío a todo Ecuador.::In Cuenca or shipped anywhere in Ecuador.}}</p></article>
 </div>
-<!-- ART: una ilustración por escena (mismo cubito, misma luz). Hoy son fondos en degradado con piezas de interfaz. -->
+<!-- ART: assets/art/paso1..4.webp (2400x1350): el cubito en el taller en cada paso: 1 mira un archivo en un celular, 2 elige un carrete de filamento, 3 mira la U1 imprimir, 4 empaca una caja. Misma luz, mismo cubito. -->
 <div class="escenas">
 <div class="escena e1"><div class="burbuja">{{Hola, ¿pueden imprimir esto?::Hi, can you print this?}} <span class="adjunto">pieza.stl</span></div><svg class="cubito"><use href="#cubito"/></svg></div>
 <div class="escena e2"><div class="ticket"><p>{{Material::Material}} <b>PETG</b> <i class="check">✓</i></p><p>{{Precio::Price}} <i class="check">✓</i></p><p>{{Fecha de entrega::Delivery date}} <i class="check">✓</i></p></div><svg class="cubito"><use href="#cubito"/></svg></div>
@@ -248,9 +237,9 @@
 <details><summary>{{No sé qué material necesito::I don't know which material I need}}</summary><p>{{Cuéntanos para qué es la pieza y dónde se usará, y te recomendamos uno.::Tell us what the part is for and where it'll be used, and we'll recommend one.}}</p></details>
 </div></section>
 
-<!-- 10. Atardecer: cotizar -->
+<!-- 10. Fin de la jornada: cotizar -->
 <section id="cotizar" class="atardecer" aria-labelledby="cotizar-titulo">
-<!-- ART: el cubito sobre una pila de capas recién impresa, con el sol bajando detrás de las montañas -->
+<!-- ART: assets/art/cubito_cima.webp: el cubito sentado sobre una pieza recién terminada en la mesa del taller, con luz cálida de lámpara al final de la jornada -->
 <div class="w atardecer-rejilla">
 <div>
 <p class="antetitulo">{{Cotiza tu pieza::Get a quote}}</p>
@@ -265,7 +254,7 @@
 </div>
 </section>
 
-<!-- 11. Noche: cierre -->
+<!-- 11. Noche: el taller sigue imprimiendo. ART: assets/art/taller_noche.webp, el taller de noche con la U1 encendida y el cubito durmiendo sobre un carrete. -->
 <section class="noche" aria-labelledby="noche-titulo">
 <div class="estrellas" aria-hidden="true"></div>
 <div class="w">
