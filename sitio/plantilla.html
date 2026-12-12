@@ -53,7 +53,7 @@
 </div></header>
 
 <main id="contenido">
-<!-- 1. Portada: la pieza se imprime capa por capa sola al cargar -->
+<!-- 1. Portada: la mascota se imprime capa por capa sola al cargar, sobre Cuenca ilustrada (de día o de noche según el tema) -->
 <section class="portada" aria-labelledby="titulo">
 <div class="fijo"><div class="w portada-rejilla">
 <div class="portada-texto">
@@ -67,7 +67,7 @@
 <p class="pista">{{STL, 3MF o STEP. Te respondemos por WhatsApp.::STL, 3MF or STEP. We reply on WhatsApp.}}</p>
 </div>
 <div class="taller" aria-hidden="true">
-<picture><source srcset="{{R}}assets/cube-dark.webp" media="(prefers-color-scheme: dark)"><img class="respaldo" src="{{R}}assets/cube-light.webp" width="760" height="900" alt=""></picture>
+<img class="respaldo" src="{{R}}assets/mundo/m_hola.webp" width="620" height="583" alt="">
 <div class="lienzo"></div>
 <p class="capa"><span>{{Capa::Layer}}</span> <b class="capa-n">0</b>/<span class="capa-total">0</span> · <span>{{Cabezal::Tool}}</span> <b class="cabezal-n">T0</b></p>
 </div>
@@ -75,7 +75,7 @@
 </section>
 
 <!-- 2. Cifras -->
-<section class="cifras" aria-label="{{En cifras::In numbers}}"><div class="w"><ul>
+<section class="cifras" aria-label="{{En cifras::In numbers}}"><div class="w"><img class="mascota m-cifras" src="{{R}}assets/mundo/m_sentado.webp" width="620" height="532" loading="lazy" alt="" aria-hidden="true"><ul>
 <li><b>4</b><span>{{colores en una misma pieza::colors in a single part}}</span></li>
 <li><b>5</b><span>{{materiales: PLA, PETG, TPU, ABS y ASA::materials: PLA, PETG, TPU, ABS and ASA}}</span></li>
 <li><b>3</b><span>{{formatos: STL, 3MF y STEP::file formats: STL, 3MF and STEP}}</span></li>
@@ -84,7 +84,7 @@
 
 <!-- 3. Qué hacemos -->
 <section id="servicios" class="servicios"><div class="w">
-<h2>{{¿Qué quieres hacer?::What do you want to make?}}</h2>
+<div class="con-mascota"><h2>{{¿Qué quieres hacer?::What do you want to make?}}</h2><img class="mascota m-titulo" src="{{R}}assets/mundo/m_salta.webp" width="620" height="597" loading="lazy" alt="" aria-hidden="true"></div>
 <ul class="tarjetas">
 <li><a class="tarjeta t1" href="{{WA:Hola, me interesa una escultura pintada.::Hi, I'm interested in a painted sculpture.}}" target="_blank" rel="noopener"><h3>{{Esculturas pintadas::Painted sculptures}}</h3><div class="foto"><img src="{{R}}assets/cut/toro-pieza.webp" width="571" height="755" alt="{{Busto de toro Borja, pintado a mano::Borja bull bust, hand painted}}"></div><p>{{Busto Borja, pintado a mano::Borja bust, hand painted}}</p></a></li>
 <li><a class="tarjeta t2" href="{{WA:Hola, me interesa una pieza multicolor.::Hi, I'm interested in a multicolor part.}}" target="_blank" rel="noopener"><h3>Multicolor</h3><div class="foto"><img src="{{R}}assets/cut/huma.webp" width="436" height="590" alt="{{Diablo Huma constructor, impreso en varios colores::Diablo Huma builder, printed in several colors}}"></div><p>{{Diablo Huma constructor::Diablo Huma builder}}</p></a></li>
@@ -149,6 +149,7 @@
 <a class="btn" href="#cotizar" data-cotizar data-servicio="2" data-archivo="0">{{Cotizar un lote::Quote a batch}}</a>
 <a class="btn otro" href="{{WA:Hola, quiero pedir una pieza de muestra antes de un lote.::Hi, I'd like a sample part before ordering a batch.}}" target="_blank" rel="noopener">{{Pedir una muestra::Ask for a sample}}</a>
 </div>
+<img class="mascota m-caja" src="{{R}}assets/mundo/m_caja.webp" width="620" height="572" loading="lazy" alt="" aria-hidden="true">
 </div>
 <ul class="usos">
 <li><b>Merchandising</b><span>{{Llaveros, figuras y regalos con tu marca.::Keychains, figurines and gifts with your brand.}}</span></li>
@@ -179,7 +180,7 @@
 <p class="nota">{{¿Necesitas otro material? Pregúntanos.::Need another material? Just ask.}}</p>
 </div></section>
 
-<!-- 8. Cotizar -->
+<!-- 8. Cotizar: atardecer con la mascota saludando desde un cerro -->
 <section id="cotizar" class="cotizar"><div class="w">
 <h2>{{Cotiza tu pieza::Get a quote}}</h2>
 <div class="caminos">
@@ -188,7 +189,7 @@
 </div>
 </div></section>
 
-<!-- 9. Tienda próximamente -->
+<!-- 9. Tienda próximamente: la mascota en el taller con una bobina -->
 <section class="tienda"><div class="w rejilla-2">
 <div>
 <p class="antetitulo">{{Próximamente::Coming soon}}</p>
@@ -201,7 +202,7 @@
 </div></section>
 
 <section id="preguntas" class="preguntas"><div class="w estrecho">
-<h2>{{Preguntas frecuentes::Frequently asked questions}}</h2>
+<div class="con-mascota"><h2>{{Preguntas frecuentes::Frequently asked questions}}</h2><img class="mascota m-titulo" src="{{R}}assets/mundo/m_pensando.webp" width="530" height="620" loading="lazy" alt="" aria-hidden="true"></div>
 <details><summary>{{¿Qué archivos aceptan?::Which files do you accept?}}</summary><p>{{STL, 3MF y STEP. Si no tienes archivo, lo diseñamos desde tus medidas o fotos.::STL, 3MF and STEP. If you don't have a file, we design it from your measurements or photos.}}</p></details>
 <details><summary>{{¿Cuánto cuesta?::How much does it cost?}}</summary><p>{{Depende del tamaño, el material, la cantidad y si hay que diseñar. Escríbenos y te cotizamos.::It depends on size, material, quantity and whether design is needed. Message us for a quote.}}</p></details>
 <details><summary>{{¿Cuánto se demora?::How long does it take?}}</summary><p>{{Depende del trabajo. Te confirmamos el plazo junto con la cotización.::It depends on the job. You get the lead time with your quote.}}</p></details>
@@ -211,7 +212,7 @@
 </main>
 
 <footer class="pie"><div class="w">
-<span class="marca">codeto<b>3Dprint</b></span>
+<span class="marca"><img class="mascota m-pie" src="{{R}}assets/mundo/m_hola.webp" width="620" height="583" loading="lazy" alt="" aria-hidden="true">codeto<b>3Dprint</b></span>
 <a href="https://www.instagram.com/codeto3dprint" target="_blank" rel="noopener">Instagram</a>
 <a href="https://www.tiktok.com/@codeto3dprint" target="_blank" rel="noopener">TikTok</a>
 <a href="tel:+593992731459">+593 99 273 1459</a>

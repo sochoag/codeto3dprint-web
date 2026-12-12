@@ -1,8 +1,9 @@
-// Portada 3D: una Snapmaker U1 (cuatro cabezales que se cambian solos) imprime el cubo de codeto3Dprint
-// con los colores de su logo (versión clara u oscura, según el tema).
+// Portada 3D: una Snapmaker U1 (cuatro cabezales que se cambian solos) imprime la mascota de codeto3Dprint:
+// el cubo del logo en versión oscura, con patitas, bracitos y manos de mitón. La mascota es siempre oscura,
+// con el contorno cian, en los dos temas; el tema solo cambia las luces.
 // El modelo sale de sitio/modelos/snapmaker-u1.sculta (npm run modelos genera estaticos/assets/u1.glb).
 // Aquí solo se anima: la cama baja capa por capa, el carro va al muelle a cambiar de cabezal según el color,
-// las luces siguen al tema y la cámara pasa de ver la impresora entera a la vista del logo.
+// las luces siguen al tema y la cámara pasa de ver la impresora entera a la vista de la mascota.
 import {
   AdditiveBlending, Color, DirectionalLight, DoubleSide, Group, HemisphereLight, Mesh, MeshBasicMaterial,
   MeshStandardMaterial, PerspectiveCamera, Plane, PlaneGeometry, PointLight, Scene, Vector3, WebGLRenderer,
@@ -15,11 +16,16 @@ const ZG = HN + 0.62; // altura del pórtico
 const ZD = -1.75; // fila del muelle de cabezales, al fondo
 const DX = [-0.9, -0.3, 0.3, 0.9]; // un lugar en el muelle por cabezal
 const REPOSO = { x: 0, z: -1.0 }; // donde espera el carro sin cabezal
-const LADO = 0.46; // medio lado del recorrido de la boquilla sobre el cubo
+const LADO = 0.38; // medio lado del recorrido de la boquilla sobre el cuerpo de la mascota
+const LADO_PATAS = 0.22; // y sobre las dos patitas
+// Medidas de la mascota (como en snapmaker-u1.sculta): patas hasta 0,24 y cuerpo de 0,76 desde 0,22
+const PATAS = { alto: 0.24, x: 0.16, ancho: 0.13, fondo: 0.14 };
+const CUERPO = { desde: 0.22, lado: 0.76 };
 const BAJADA = 0.6; // al terminar, la cama baja un poco para mostrar la pieza
 
 // Colores del logo, en su versión clara y oscura: T0 las caras, T1 la tinta (contorno y ">_"),
 // T2 las líneas finas (circuito y capas). T3 queda en el muelle con el azul del texto "3Dprint".
+// La mascota usa siempre la versión oscura, con el cian del logo como tinta.
 const PALETAS = {
   claro: ['#fbfcfd', '#142c46', '#1d3a5c', '#2467ad'],
   oscuro: ['#1a1c1f', '#36bdeb', '#2b8db4', '#8a929c'],
@@ -37,8 +43,8 @@ const mezcla = (a, b, t) => a + (b - a) * t;
 const leeColor = (v, porDefecto) => new Color(getComputedStyle(document.documentElement).getPropertyValue(v).trim() || porDefecto);
 
 // Punto del contorno de la capa: un cuadrado recorrido a velocidad constante
-function contorno(s) {
-  const u = ((s % 4) + 4) % 4; const k = u % 1; const l = LADO;
+function contorno(s, l = LADO) {
+  const u = ((s % 4) + 4) % 4; const k = u % 1;
   if (u < 1) return [mezcla(-l, l, k), l];
   if (u < 2) return [l, mezcla(l, -l, k)];
   if (u < 3) return [mezcla(l, -l, k), -l];
@@ -81,9 +87,13 @@ export function crearTaller(contenedor, { estatico = false } = {}) {
     lineas: matCubo(2, { emissive: new Color(0x000000) }),
     pistas: matCubo(2, { emissive: new Color(0x000000) }),
   };
-  // La capa que se está imprimiendo, del color del cabezal montado
-  const tapa = new Mesh(new PlaneGeometry(0.98, 0.98), new MeshStandardMaterial({ roughness: 0.4, emissive: new Color(0x000000) }));
-  tapa.rotation.x = -Math.PI / 2;
+  // La capa que se está imprimiendo, del color del cabezal montado: las dos patitas o el cuerpo
+  const matTapa = new MeshStandardMaterial({ roughness: 0.4, emissive: new Color(0x000000) });
+  const plano = (an, fo, x = 0) => { const m = new Mesh(new PlaneGeometry(an, fo), matTapa); m.rotation.x = -Math.PI / 2; m.position.x = x; return m; };
+  const tapaCuerpo = plano(CUERPO.lado - 0.01, CUERPO.lado - 0.01);
+  const tapaPatas = [plano(PATAS.ancho - 0.01, PATAS.fondo - 0.01, -PATAS.x), plano(PATAS.ancho - 0.01, PATAS.fondo - 0.01, PATAS.x)];
+  const tapa = new Group();
+  tapa.add(tapaCuerpo, ...tapaPatas);
   // Halo bajo la pieza al terminar
   const halo = new Mesh(new PlaneGeometry(2.6, 2.6), new MeshBasicMaterial({ transparent: true, opacity: 0, blending: AdditiveBlending, depthWrite: false }));
   halo.rotation.x = -Math.PI / 2;
@@ -151,11 +161,9 @@ export function crearTaller(contenedor, { estatico = false } = {}) {
   function tema() {
     const acento = leeColor('--acento', '#2467ad');
     const suaveC = leeColor('--suave', '#eef3f8');
-    const hsl = {}; suaveC.getHSL(hsl);
-    oscuro = hsl.l < 0.4;
-    (oscuro ? PALETAS.oscuro : PALETAS.claro).forEach((c, i) => colores[i].set(c));
-    // En la versión oscura la tinta es el acento del tema, como en el logo
-    if (oscuro) colores[1].copy(acento);
+    // La mascota es oscura en los dos temas: caras casi negras y tinta cian, como en el logo oscuro
+    oscuro = true;
+    PALETAS.oscuro.forEach((c, i) => colores[i].set(c));
     mats.cuerpo.color.copy(colores[0]);
     for (const m of [mats.bordes, mats.terminal, mats.cursor]) m.color.copy(colores[1]);
     for (const m of [mats.lineas, mats.pistas]) m.color.copy(colores[2]);
@@ -212,7 +220,8 @@ export function crearTaller(contenedor, { estatico = false } = {}) {
     const h = Math.min(1, Math.max(0, progreso));
     const terminado = h >= 0.999;
     const deseado = terminado ? -1 : herramientaEn(h);
-    const punto = contorno(recorrido);
+    const lado = h < PATAS.alto ? LADO_PATAS : LADO;
+    const punto = contorno(recorrido, lado);
 
     if (estatico) {
       // Sin movimiento: cada cabezal en su sitio y la pieza en el estado que toca
@@ -234,7 +243,7 @@ export function crearTaller(contenedor, { estatico = false } = {}) {
         }
       } else if (montado >= 0) {
         recorrido += dt * 1.9;
-        const p = contorno(recorrido);
+        const p = contorno(recorrido, lado);
         pos.x = p[0]; pos.z = p[1];
       }
     }
@@ -246,9 +255,11 @@ export function crearTaller(contenedor, { estatico = false } = {}) {
     corte.constant = terminado ? 100 : HN;
     tapa.visible = imprimiendo;
     tapa.position.y = HN - 0.003;
+    tapaCuerpo.visible = h >= CUERPO.desde;
+    tapaPatas.forEach((m) => { m.visible = h < PATAS.alto; });
     const activo = montado >= 0 ? montado : deseado >= 0 ? deseado : 0;
-    tapa.material.color.copy(colores[0]).lerp(colores[activo], 0.55);
-    tapa.material.emissive.copy(colores[activo]).multiplyScalar(imprimiendo && montado >= 0 && !cambio ? 0.25 : 0.05);
+    matTapa.color.copy(colores[0]).lerp(colores[activo], 0.55);
+    matTapa.emissive.copy(colores[activo]).multiplyScalar(imprimiendo && montado >= 0 && !cambio ? 0.25 : 0.05);
 
     // Pórtico, carro y cabezales (los que no están montados esperan en el muelle)
     portico.position.set(0, ZG, pos.z);
@@ -280,7 +291,7 @@ export function crearTaller(contenedor, { estatico = false } = {}) {
     contraluz.position.set(Math.sin(g) * 3.2, camaY + 1.6, Math.cos(g) * 3.2 - 0.6);
     contraluz.intensity = 14 + 26 * f;
 
-    // Cámara: de la impresora entera a la vista isométrica del logo
+    // Cámara: de la impresora entera a la mascota, un poco de frente para que se le vea la cara
     const meta = suave(0, 1, 0.78 * h + 0.22 * fin);
     camK = estatico ? meta : camK + (meta - camK) * Math.min(1, dt * 2.5);
     const k = camK;
@@ -288,7 +299,7 @@ export function crearTaller(contenedor, { estatico = false } = {}) {
     const lejos = 17.5 / angosto; const cerca = 3.5 / Math.max(0.8, angosto);
     const dist = Math.exp(mezcla(Math.log(lejos), Math.log(cerca), k));
     const vaiven = estatico ? 0 : Math.sin(tiempo * 0.33) * 0.12 * (1 - 0.6 * k);
-    const az = mezcla(0.6, Math.PI / 4, k) + vaiven;
+    const az = mezcla(0.6, 0.62, k) + vaiven;
     const el = mezcla(0.3, 0.4, k) + (estatico ? 0 : Math.sin(tiempo * 0.21) * 0.02);
     const mira = new Vector3(0, mezcla(3.45, camaY + 0.5, k), mezcla(0, 0, k));
     camara.position.set(mira.x + Math.sin(az) * Math.cos(el) * dist, mira.y + Math.sin(el) * dist, mira.z + Math.cos(az) * Math.cos(el) * dist);

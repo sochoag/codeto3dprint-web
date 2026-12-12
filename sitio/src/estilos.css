@@ -209,6 +209,83 @@ body:has(dialog[open]){overflow:hidden}
 .js .aparece{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
 .js .aparece.visto{opacity:1;transform:none}
 
+/* Fondos ilustrados y mascota.
+   Cada fondo viene en versión horizontal (computadora) y vertical (celular), cada una en dos tamaños.
+   Las medias de abajo solo eligen el archivo; el tema elige entre día y noche en la portada. */
+:root{
+ --arte-dia:url(/assets/mundo/hero_d-1920.webp);--arte-noche:url(/assets/mundo/noche_d-1920.webp);
+ --arte-cotizar:url(/assets/mundo/cta_d-1920.webp);--arte-tienda:url(/assets/mundo/tienda_d-1920.webp)
+}
+@media (max-width:1100px) and (max-resolution:1.5dppx){:root{
+ --arte-dia:url(/assets/mundo/hero_d-960.webp);--arte-noche:url(/assets/mundo/noche_d-960.webp);
+ --arte-cotizar:url(/assets/mundo/cta_d-960.webp);--arte-tienda:url(/assets/mundo/tienda_d-960.webp)}}
+@media (max-width:860px){:root{
+ --arte-dia:url(/assets/mundo/hero_m-1080.webp);--arte-noche:url(/assets/mundo/noche_m-1080.webp);
+ --arte-cotizar:url(/assets/mundo/cta_m-1080.webp);--arte-tienda:url(/assets/mundo/tienda_m-1080.webp)}}
+@media (max-width:860px) and (max-resolution:1.5dppx){:root{
+ --arte-dia:url(/assets/mundo/hero_m-720.webp);--arte-noche:url(/assets/mundo/noche_m-720.webp);
+ --arte-cotizar:url(/assets/mundo/cta_m-720.webp);--arte-tienda:url(/assets/mundo/tienda_m-720.webp)}}
+
+/* Portada: Cuenca de día en modo claro y de noche en modo oscuro. La ciudad queda abajo y el cielo
+   libre a la izquierda para el texto; la impresora va en un panel de vidrio a la derecha. */
+.portada{--arte:var(--arte-dia);background:#cfe0ea var(--arte) center bottom/cover no-repeat;isolation:isolate}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .portada{--arte:var(--arte-noche);background-color:#0d172a}}
+:root[data-theme=dark] .portada{--arte:var(--arte-noche);background-color:#0d172a}
+.portada::after{content:"";position:absolute;inset:auto 0 0;height:4rem;background:linear-gradient(transparent,var(--fondo));z-index:-1;pointer-events:none}
+.taller{background:color-mix(in srgb,var(--fondo) 42%,transparent);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);box-shadow:0 18px 50px var(--sombra),inset 0 0 0 1px color-mix(in srgb,#fff 35%,transparent)}
+.taller .respaldo{inset:14% 16%;width:68%;height:72%}
+
+/* Mascota en los títulos y entre las secciones */
+.mascota{display:block;height:auto;pointer-events:none}
+.con-mascota{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem}
+.con-mascota h2{margin-bottom:1.25rem}
+.m-titulo{width:clamp(4.5rem,9vw,7rem);margin-bottom:.5rem}
+.cifras .w{position:relative}
+.m-cifras{position:absolute;right:clamp(1.25rem,4vw,3rem);bottom:-2.9rem;width:6.5rem}
+.cifras ul{padding-right:7.5rem}
+.m-caja{width:clamp(7rem,12vw,10rem);margin-top:2rem}
+.m-pie{display:inline-block;width:2.4rem;margin-right:.5rem;vertical-align:-.55rem}
+
+/* Cotizar: atardecer; la mascota saluda desde el cerro de la derecha y el cielo de la izquierda queda para las tarjetas */
+.cotizar{background:#e7a8a2 var(--arte-cotizar) right bottom/cover no-repeat;min-height:clamp(28rem,46vw,46rem);display:flex;align-items:center}
+.cotizar .w{width:100%}
+.cotizar .w>*{max-width:min(46rem,50vw)}
+.cotizar h2{color:#2a1a1a}
+.camino+.camino{background:color-mix(in srgb,#fff 82%,transparent);color:#191c24}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .cotizar{background-image:linear-gradient(90deg,#19191bcc,#19191b66 55%,#19191b1a),var(--arte-cotizar)}:root:not([data-theme=light]) .cotizar h2{color:var(--tinta)}:root:not([data-theme=light]) .camino+.camino{background:color-mix(in srgb,var(--suave) 88%,transparent);color:var(--tinta)}}
+:root[data-theme=dark] .cotizar{background-image:linear-gradient(90deg,#19191bcc,#19191b66 55%,#19191b1a),var(--arte-cotizar)}
+:root[data-theme=dark] .cotizar h2{color:var(--tinta)}
+:root[data-theme=dark] .camino+.camino{background:color-mix(in srgb,var(--suave) 88%,transparent);color:var(--tinta)}
+
+/* Tienda: el taller de noche, con la mascota abrazando una bobina a la derecha */
+.tienda{background:#121d2d var(--arte-tienda) right center/cover no-repeat;min-height:clamp(26rem,42vw,42rem);display:flex;align-items:center}
+.tienda .w{width:100%}
+.tienda .rejilla-2{grid-template-columns:minmax(0,1fr);gap:0;max-width:min(36rem,48vw)}
+.tienda .w.rejilla-2{margin-left:max(0px,calc((100% - 80rem) / 2))}
+
+@media (max-width:1100px){
+ .cotizar .caminos{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:1000px){
+ .m-cifras{display:none}
+ .cifras ul{padding-right:0}
+}
+@media (max-width:860px){
+ /* En el celular la ciudad queda en el medio y el texto sobre el pasto claro de abajo */
+ .portada{background-position:center top}
+ .taller{background:color-mix(in srgb,var(--fondo) 30%,transparent)}
+ /* Fondos verticales: la escena queda abajo, y arriba el cielo o la pared lisa para el texto */
+ .cotizar,.tienda{min-height:0;display:block;background-size:100% auto;background-position:center bottom}
+ .cotizar{padding-bottom:calc(100vw * 1.78 * .5)}
+ .tienda{padding-bottom:calc(100vw * 1.78 * .46)}
+ .cotizar .w>*,.tienda .rejilla-2{max-width:none}
+ .tienda .w.rejilla-2{margin-left:auto}
+ @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .cotizar{background-image:linear-gradient(#19191bcc,#19191b66 45%,#19191b00 70%),var(--arte-cotizar)}}
+ :root[data-theme=dark] .cotizar{background-image:linear-gradient(#19191bcc,#19191b66 45%,#19191b00 70%),var(--arte-cotizar)}
+ .cotizar{background-color:#dc9c9a}
+ .tienda{background-color:#16202e}
+}
+
 @media (max-width:1000px){
  .tarjetas{grid-template-columns:1fr 1fr}
  .pasos{grid-template-columns:1fr 1fr}

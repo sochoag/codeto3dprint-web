@@ -107,7 +107,7 @@ ajustaFlotante();
 const taller = $('.taller');
 const empezar = () => import('./taller3d.js').then(({ crearTaller }) => {
   const escena = crearTaller($('.lienzo', taller), { estatico: sinMovimiento.matches });
-  if (!escena) return; // sin WebGL: se queda la imagen del cubo
+  if (!escena) return; // sin WebGL: se queda la imagen de la mascota
   return escena.cargado.then(() => escena);
 }).then((escena) => {
   if (!escena) return;
