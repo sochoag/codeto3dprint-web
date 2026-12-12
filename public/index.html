@@ -14,10 +14,11 @@
 <meta property="og:url" content="https://codeto3dprint.cloud/">
 <meta property="og:image" content="https://codeto3dprint.cloud/assets/og.jpg">
 <meta property="og:locale" content="es_EC">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#19191b" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3efe8">
 <link rel="icon" href="assets/favicon.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/jost-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/mundo/hero.webp" media="(min-width: 761px)">
+<link rel="preload" as="image" href="assets/mundo/hero_m_720.webp" media="(max-width: 760px)">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -32,77 +33,104 @@
   "sameAs": ["https://www.instagram.com/codeto3dprint", "https://www.tiktok.com/@codeto3dprint"]
 }
 </script>
-<script>try{var m=localStorage.getItem('theme');if(m==='dark'||m==='light')document.documentElement.dataset.theme=m}catch(e){}</script>
-  <script type="module" crossorigin src="./build/main-BS8E1YW7.js"></script>
-  <link rel="stylesheet" crossorigin href="./build/main-2Aput7_m.css">
+  <script type="module" crossorigin src="./build/main-D7Wniikt.js"></script>
+  <link rel="stylesheet" crossorigin href="./build/main-DdMoMzkw.css">
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
-<header class="cabecera"><div class="w">
-<a class="marca" href="./" aria-label="codeto3Dprint, inicio"><img class="logo logo-claro" src="assets/logo-claro.webp" width="34" height="40" alt=""><img class="logo logo-oscuro" src="assets/logo-oscuro.webp" width="34" height="40" alt=""><span>codeto<b>3Dprint</b></span></a>
+<header class="nav"><div class="nav-pildora">
+<a class="marca" href="./" aria-label="codeto3Dprint, inicio"><img class="logo" src="assets/logo-oscuro.webp" width="34" height="40" alt=""><span>codeto<b>3Dprint</b></span></a>
 <nav id="menu" aria-label="Principal">
-<a href="#servicios">Servicios</a>
+<a href="#como">Cómo funciona</a>
 <a href="#trabajos">Trabajos</a>
 <a href="#empresas">Empresas</a>
 <a href="#materiales">Materiales</a>
 <a href="#preguntas">Preguntas</a>
-<a href="#cotizar" class="nav-cotizar" data-cotizar>Cotizar</a>
 </nav>
-<button class="redondo tema" type="button" aria-label="Cambiar entre modo claro y oscuro"><svg class="sol" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="luna" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
-<a class="redondo idioma" href="en/" hreflang="en" lang="en">English</a>
-<button class="redondo abrir-menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menú"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="idioma" href="en/" hreflang="en" lang="en">EN</a>
+<a href="#cotizar" class="pill pill-sm" data-cotizar>Cotizar</a>
+<button class="abrir-menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menú"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div></header>
 
 <main id="contenido">
-<!-- 1. Portada: la pieza se imprime capa por capa sola al cargar -->
+<!-- 1. Mañana en Cuenca: el cubo saluda -->
 <section class="portada" aria-labelledby="titulo">
-<div class="fijo"><div class="w portada-rejilla">
-<div class="portada-texto">
-<p class="antetitulo">Cuenca, Ecuador · Envíos a todo el país</p>
-<h1 id="titulo">Granja de impresión 3D: de una pieza a un lote</h1>
+<picture class="escena"><source media="(max-width: 760px)" srcset="assets/mundo/hero_m_720.webp 720w, assets/mundo/hero_m.webp 1080w" sizes="100vw"><img src="assets/mundo/hero.webp" srcset="assets/mundo/hero_960.webp 960w, assets/mundo/hero.webp 1920w" sizes="100vw" width="1920" height="1080" fetchpriority="high" alt="Cuenca en miniatura, impresa en 3D, con el cubo de codeto3Dprint saludando"></picture>
+<div class="w portada-texto">
+<p class="etiqueta"><span class="punto" aria-hidden="true"></span>Cuenca, Ecuador · Envíos a todo el país</p>
+<h1 id="titulo" data-palabras>Granja de impresión 3D: de una pieza a un lote</h1>
 <p class="entrada">Imprimimos tu archivo o diseñamos lo que todavía no existe. Piezas únicas, multicolor y producción por lotes para tu negocio.</p>
 <div class="botones">
-<a class="btn" href="#cotizar" data-cotizar data-archivo="0" data-servicio="0">Tengo un archivo</a>
-<a class="btn otro" href="#cotizar" data-cotizar data-archivo="2" data-servicio="1">Tengo una idea</a>
+<a class="pill" href="#cotizar" data-cotizar data-archivo="0" data-servicio="0">Tengo un archivo</a>
+<a class="pill pill-vidrio" href="#cotizar" data-cotizar data-archivo="2" data-servicio="1">Tengo una idea</a>
 </div>
 <p class="pista">STL, 3MF o STEP. Te respondemos por WhatsApp.</p>
 </div>
-<div class="taller" aria-hidden="true">
-<picture><source srcset="assets/cube-dark.webp" media="(prefers-color-scheme: dark)"><img class="respaldo" src="assets/cube-light.webp" width="760" height="900" alt=""></picture>
-<div class="lienzo"></div>
-<p class="capa"><span>Capa</span> <b class="capa-n">0</b>/<span class="capa-total">0</span> · <span>Cabezal</span> <b class="cabezal-n">T0</b></p>
-</div>
-</div></div>
+<a class="bajar" href="#cifras" aria-label="Bajar"><span aria-hidden="true"></span></a>
 </section>
 
 <!-- 2. Cifras -->
-<section class="cifras" aria-label="En cifras"><div class="w"><ul>
-<li><b>4</b><span>colores en una misma pieza</span></li>
-<li><b>5</b><span>materiales: PLA, PETG, TPU, ABS y ASA</span></li>
-<li><b>3</b><span>formatos: STL, 3MF y STEP</span></li>
+<section id="cifras" class="cifras"><div class="w">
+<p class="antetitulo">En cifras</p>
+<h2 data-palabras>Todo lo que sale de la granja</h2>
+<div class="cifras-rejilla">
+<ul>
+<li><b data-contar="4">4</b><span>colores en una misma pieza</span></li>
+<li><b data-contar="5">5</b><span>materiales: PLA, PETG, TPU, ABS y ASA</span></li>
+<li><b data-contar="3">3</b><span>formatos: STL, 3MF y STEP</span></li>
 <li><b>EC</b><span>envíos desde Cuenca a todo Ecuador</span></li>
-</ul></div></section>
+</ul>
+<figure class="mapa"><canvas width="420" height="440" aria-hidden="true"></canvas><figcaption>Imprimimos en Cuenca y enviamos a todo Ecuador</figcaption><img class="mapa-cubo" src="assets/mundo/m_hola.webp" width="620" height="583" loading="lazy" alt="" aria-hidden="true"></figure>
+</div>
+</div></section>
 
 <!-- 3. Qué hacemos -->
 <section id="servicios" class="servicios"><div class="w">
-<h2>¿Qué quieres hacer?</h2>
+<p class="antetitulo">Servicios</p>
+<h2 data-palabras>¿Qué quieres hacer?</h2>
 <ul class="tarjetas">
 <li><a class="tarjeta t1" href="https://wa.me/593992731459?text=Hola%2C%20me%20interesa%20una%20escultura%20pintada." target="_blank" rel="noopener"><h3>Esculturas pintadas</h3><div class="foto"><img src="assets/cut/toro-pieza.webp" width="571" height="755" alt="Busto de toro Borja, pintado a mano"></div><p>Busto Borja, pintado a mano</p></a></li>
 <li><a class="tarjeta t2" href="https://wa.me/593992731459?text=Hola%2C%20me%20interesa%20una%20pieza%20multicolor." target="_blank" rel="noopener"><h3>Multicolor</h3><div class="foto"><img src="assets/cut/huma.webp" width="436" height="590" alt="Diablo Huma constructor, impreso en varios colores"></div><p>Diablo Huma constructor</p></a></li>
 <li><a class="tarjeta t3" href="https://wa.me/593992731459?text=Hola%2C%20me%20interesa%20una%20pieza%20decorativa%20o%20un%20regalo." target="_blank" rel="noopener"><h3>Decoración y regalos</h3><div class="foto"><img src="assets/cut/trio-pieza.webp" width="650" height="429" alt="Trío de mascotas impreso"></div><p>Trío de mascotas</p></a></li>
 <li><a class="tarjeta t4" href="https://wa.me/593992731459?text=Hola%2C%20necesito%20una%20pieza%20funcional." target="_blank" rel="noopener"><h3>Piezas funcionales</h3><div class="foto"><img src="assets/cut/cad-clip.webp" width="308" height="260" alt="Modelo CAD con clips de sujeción"></div><p>Diseño CAD con clips de sujeción</p></a></li>
 </ul>
-<ol class="pasos" aria-label="Cómo funciona">
-<li><h3>Nos cuentas tu idea</h3><p>Archivo, fotos, medidas o solo la idea, por WhatsApp.</p></li>
-<li><h3>Cotizamos</h3><p>Te proponemos material, precio y fecha de entrega.</p></li>
-<li><h3>Diseñamos e imprimimos</h3><p>Si hace falta modelar, revisas el diseño antes de imprimir.</p></li>
-<li><h3>Entregamos</h3><p>En Cuenca o con envío a todo Ecuador.</p></li>
-</ol>
 </div></section>
 
-<!-- 4. Videos: se cargan solo al tocarlos -->
+<!-- 4. Cómo funciona: la sección se queda fija y las escenas pasan de lado -->
+<section id="como" class="como" aria-labelledby="como-titulo">
+<div class="como-fijo"><div class="como-pantalla">
+<div class="w como-cabeza">
+<p class="antetitulo">Cómo funciona</p>
+<h2 id="como-titulo">De tu idea a tu puerta, en 4 pasos</h2>
+<div class="avance" aria-hidden="true"><div class="avance-linea"><i></i></div><img class="avance-cubo" src="assets/mundo/m_camina.webp" width="616" height="620" alt=""><ol><li>1</li><li>2</li><li>3</li><li>4</li></ol></div>
+</div>
+<ol class="como-carril">
+<li class="paso"><div class="paso-arte"><img src="assets/mundo/p1.webp" srcset="assets/mundo/p1_700.webp 700w, assets/mundo/p1.webp 1200w" sizes="(max-width: 760px) 90vw, 50vw" width="1200" height="900" loading="lazy" alt="El cubo escribe por WhatsApp desde su teléfono"></div><div class="paso-texto"><span class="paso-n">01</span><h3>Nos cuentas tu idea</h3><p>Archivo, fotos, medidas o solo la idea, por WhatsApp.</p></div></li>
+<li class="paso"><div class="paso-arte"><img src="assets/mundo/p2.webp" srcset="assets/mundo/p2_700.webp 700w, assets/mundo/p2.webp 1200w" sizes="(max-width: 760px) 90vw, 50vw" width="1200" height="900" loading="lazy" alt="El cubo mide una pieza con un calibrador"></div><div class="paso-texto"><span class="paso-n">02</span><h3>Cotizamos</h3><p>Te proponemos material, precio y fecha de entrega.</p></div></li>
+<li class="paso"><div class="paso-arte"><img src="assets/mundo/p3.webp" srcset="assets/mundo/p3_700.webp 700w, assets/mundo/p3.webp 1200w" sizes="(max-width: 760px) 90vw, 50vw" width="1200" height="900" loading="lazy" alt="El cubo mira cómo se imprime una cúpula"></div><div class="paso-texto"><span class="paso-n">03</span><h3>Diseñamos e imprimimos</h3><p>Si hace falta modelar, revisas el diseño antes de imprimir.</p></div></li>
+<li class="paso"><div class="paso-arte"><img src="assets/mundo/p4.webp" srcset="assets/mundo/p4_700.webp 700w, assets/mundo/p4.webp 1200w" sizes="(max-width: 760px) 90vw, 50vw" width="1200" height="900" loading="lazy" alt="El cubo entrega una caja en una casa de Cuenca"></div><div class="paso-texto"><span class="paso-n">04</span><h3>Entregamos</h3><p>En Cuenca o con envío a todo Ecuador.</p></div></li>
+</ol>
+</div></div>
+</section>
+
+<!-- 5. La granja: la Snapmaker U1 imprime el cubo del logo -->
+<section class="granja"><div class="w granja-rejilla">
+<div class="granja-texto">
+<p class="antetitulo">La granja</p>
+<h2 data-palabras>Así nace una pieza, capa por capa</h2>
+<p class="entrada">Trabajamos con una Snapmaker U1 de cuatro cabezales: cambia de color sola y combina hasta 4 colores en una misma pieza.</p>
+</div>
+<div class="taller" aria-hidden="true">
+<img class="respaldo" src="assets/cube-dark.webp" width="608" height="720" alt="">
+<div class="lienzo"></div>
+<p class="capa"><span>Capa</span> <b class="capa-n">0</b>/<span class="capa-total">0</span> · <span>Cabezal</span> <b class="cabezal-n">T0</b></p>
+</div>
+</div></section>
+
+<!-- 6. Videos -->
 <section id="videos" class="videos"><div class="w">
-<h2>La granja en video</h2>
+<p class="antetitulo">En video</p>
+<h2 data-palabras>La granja en movimiento</h2>
 <ul class="reels">
 <li><button type="button" class="reel" data-reel="DXnSMEkjcWK"><img class="miniatura" src="assets/reels/DXnSMEkjcWK.webp" width="540" height="959" loading="lazy" alt=""><span class="play" aria-hidden="true"></span><b>Ilusión de color</b><span>Ver video</span></button></li>
 <li><button type="button" class="reel" data-reel="DXAeUt_hCld"><img class="miniatura" src="assets/reels/DXAeUt_hCld.webp" width="540" height="959" loading="lazy" alt=""><span class="play" aria-hidden="true"></span><b>Tejer con 3D</b><span>Ver video</span></button></li>
@@ -111,10 +139,11 @@
 <p class="mas">El video se abre desde Instagram. Más en <a href="https://www.instagram.com/codeto3dprint/" target="_blank" rel="noopener">Instagram</a> y <a href="https://www.tiktok.com/@codeto3dprint" target="_blank" rel="noopener">TikTok</a>.</p>
 </div></section>
 
-<!-- 5. Trabajos -->
-<section id="trabajos" class="trabajos suave"><div class="w">
-<h2>Trabajos</h2>
-<p class="sub">Del diseño a la pieza: toca una imagen para verla grande.</p>
+<!-- 7. Trabajos -->
+<section id="trabajos" class="trabajos"><div class="w">
+<p class="antetitulo">Trabajos</p>
+<h2 data-palabras>Del diseño a la pieza</h2>
+<p class="sub">Toca una imagen para verla grande.</p>
 <div class="casos">
 <article class="caso"><h3>Busto de toro Borja</h3><ul class="etiquetas"><li>Modelado 3D</li><li>Pintado a mano</li></ul>
 <div class="fila"><figure><button type="button" class="zoom"><img src="assets/work/toro-modelo.webp" width="592" height="740" loading="lazy" alt="Modelo 3D del busto"></button><figcaption>Modelo 3D</figcaption></figure><figure><button type="button" class="zoom"><img src="assets/work/toro-pieza.webp" width="680" height="850" loading="lazy" alt="Busto impreso y pintado"></button><figcaption>Pieza pintada</figcaption></figure></div></article>
@@ -140,15 +169,17 @@
 </div>
 </div></section>
 
-<!-- 6. Empresas y lotes -->
-<section id="empresas" class="empresas"><div class="w rejilla-2">
-<div>
+<!-- 8. Cinta -->
+<div class="cinta" aria-hidden="true"><div class="cinta-pista"><span>PLA</span><i></i><span>PETG</span><i></i><span>TPU</span><i></i><span>ABS</span><i></i><span>ASA</span><i></i><span>Multicolor</span><i></i><span>Diseño CAD</span><i></i><span>Lotes</span><i></i><span>PLA</span><i></i><span>PETG</span><i></i><span>TPU</span><i></i><span>ABS</span><i></i><span>ASA</span><i></i><span>Multicolor</span><i></i><span>Diseño CAD</span><i></i><span>Lotes</span><i></i></div></div>
+
+<!-- 9. Empresas -->
+<section id="empresas" class="empresas"><div class="w"><div class="tarjeta-vidrio rejilla-2"><div>
 <p class="antetitulo">Para emprendimientos y empresas</p>
 <h2>Producción por lotes, sin moldes</h2>
 <p class="entrada">Series cortas de la misma pieza para tu marca o tu línea de producción. Sin costo de moldes y con cambios entre un lote y otro.</p>
 <div class="botones">
-<a class="btn" href="#cotizar" data-cotizar data-servicio="2" data-archivo="0">Cotizar un lote</a>
-<a class="btn otro" href="https://wa.me/593992731459?text=Hola%2C%20quiero%20pedir%20una%20pieza%20de%20muestra%20antes%20de%20un%20lote." target="_blank" rel="noopener">Pedir una muestra</a>
+<a class="pill" href="#cotizar" data-cotizar data-servicio="2" data-archivo="0">Cotizar un lote</a>
+<a class="pill pill-vidrio" href="https://wa.me/593992731459?text=Hola%2C%20quiero%20pedir%20una%20pieza%20de%20muestra%20antes%20de%20un%20lote." target="_blank" rel="noopener">Pedir una muestra</a>
 </div>
 </div>
 <ul class="usos">
@@ -157,11 +188,12 @@
 <li><b>Repuestos</b><span>Piezas que ya no se consiguen, desde medidas o fotos.</span></li>
 <li><b>Prototipos</b><span>Prueba tu diseño antes de fabricarlo en serie.</span></li>
 </ul>
-</div></section>
+</div></div></section>
 
-<!-- 7. Materiales por uso -->
-<section id="materiales" class="materiales suave"><div class="w">
-<h2>¿Para qué es tu pieza?</h2>
+<!-- 10. Materiales -->
+<section id="materiales" class="materiales"><div class="w">
+<p class="antetitulo">Materiales</p>
+<h2 data-palabras>¿Para qué es tu pieza?</h2>
 <p class="sub">Elige el uso y te decimos qué material conviene.</p>
 <div class="usos-botones" role="group" aria-label="Uso de la pieza">
 <button type="button" data-material="pla" aria-pressed="true">Decoración</button>
@@ -180,39 +212,52 @@
 <p class="nota">¿Necesitas otro material? Pregúntanos.</p>
 </div></section>
 
-<!-- 8. Cotizar -->
-<section id="cotizar" class="cotizar"><div class="w">
-<h2>Cotiza tu pieza</h2>
-<div class="caminos">
-<button type="button" class="camino" data-cotizar data-archivo="0" data-servicio="0"><b>Tengo un archivo</b><span>STL, 3MF o STEP. Lo revisamos y te damos precio y fecha.</span></button>
-<button type="button" class="camino" data-cotizar data-archivo="2" data-servicio="1"><b>Tengo una idea</b><span>Fotos, medidas o un boceto. Diseñamos el modelo contigo.</span></button>
-</div>
-</div></section>
+<!-- 11. Tienda -->
+<section class="tienda"><div class="w"><div class="tarjeta-vidrio rejilla-2">
+<div><p class="antetitulo">Próximamente</p><h2>Filamentos e impresoras en Ecuador</h2></div>
+<div><p>Estamos preparando la venta de filamentos PLA+, PETG y más, y de impresoras 3D. Escríbenos y te avisamos cuando abramos.</p>
+<a class="pill pill-vidrio" href="https://wa.me/593992731459?text=Hola%2C%20av%C3%ADsenme%20cuando%20vendan%20filamentos%20o%20impresoras." target="_blank" rel="noopener">Avísame</a></div>
+</div></div></section>
 
-<!-- 9. Tienda próximamente -->
-<section class="tienda"><div class="w rejilla-2">
-<div>
-<p class="antetitulo">Próximamente</p>
-<h2>Filamentos e impresoras en Ecuador</h2>
-</div>
-<div>
-<p>Estamos preparando la venta de filamentos PLA+, PETG y más, y de impresoras 3D. Escríbenos y te avisamos cuando abramos.</p>
-<a class="btn otro" href="https://wa.me/593992731459?text=Hola%2C%20av%C3%ADsenme%20cuando%20vendan%20filamentos%20o%20impresoras." target="_blank" rel="noopener">Avísame</a>
-</div>
-</div></section>
-
+<!-- 12. Preguntas -->
 <section id="preguntas" class="preguntas"><div class="w estrecho">
-<h2>Preguntas frecuentes</h2>
+<p class="antetitulo">Preguntas</p>
+<h2 data-palabras>Preguntas frecuentes</h2>
 <details><summary>¿Qué archivos aceptan?</summary><p>STL, 3MF y STEP. Si no tienes archivo, lo diseñamos desde tus medidas o fotos.</p></details>
 <details><summary>¿Cuánto cuesta?</summary><p>Depende del tamaño, el material, la cantidad y si hay que diseñar. Escríbenos y te cotizamos.</p></details>
 <details><summary>¿Cuánto se demora?</summary><p>Depende del trabajo. Te confirmamos el plazo junto con la cotización.</p></details>
 <details><summary>¿Hacen envíos?</summary><p>Sí. Estamos en Cuenca y enviamos a todo Ecuador.</p></details>
 <details><summary>No sé qué material necesito</summary><p>Cuéntanos para qué es la pieza y dónde se usará, y te recomendamos uno.</p></details>
 </div></section>
+
+<!-- 13. Atardecer: el cubo llegó a la cima -->
+<section id="cotizar" class="atardecer" aria-labelledby="cotizar-titulo">
+<picture class="escena"><img src="assets/mundo/cta.webp" srcset="assets/mundo/cta_960.webp 960w, assets/mundo/cta.webp 1920w" sizes="100vw" width="1920" height="1080" loading="lazy" alt="" aria-hidden="true"></picture>
+<div class="w atardecer-texto">
+<p class="antetitulo">Cotiza tu pieza</p>
+<h2 id="cotizar-titulo" data-palabras>¿Lo imprimimos?</h2>
+<div class="caminos">
+<button type="button" class="camino" data-cotizar data-archivo="0" data-servicio="0"><b>Tengo un archivo</b><span>STL, 3MF o STEP. Lo revisamos y te damos precio y fecha.</span></button>
+<button type="button" class="camino" data-cotizar data-archivo="2" data-servicio="1"><b>Tengo una idea</b><span>Fotos, medidas o un boceto. Diseñamos el modelo contigo.</span></button>
+</div>
+</div>
+</section>
+
+<!-- 14. Noche: el nombre en grande y el cubo sentado encima -->
+<section class="noche" aria-label="codeto3Dprint">
+<picture class="escena"><img src="assets/mundo/noche.webp" srcset="assets/mundo/noche_960.webp 960w, assets/mundo/noche.webp 1920w" sizes="100vw" width="1920" height="1080" loading="lazy" alt="" aria-hidden="true"></picture>
+<div class="w noche-texto">
+<p>Mientras Cuenca duerme, la granja sigue imprimiendo.</p>
+</div>
+<div class="nombre" aria-hidden="true"><span>codeto<b>3D</b>print</span>
+<img class="nombre-cubo c1" src="assets/mundo/m_sentado.webp" width="620" height="532" loading="lazy" alt="">
+<img class="nombre-cubo c2" src="assets/mundo/m_salta.webp" width="620" height="597" loading="lazy" alt="">
+</div>
+</section>
 </main>
 
 <footer class="pie"><div class="w">
-<span class="marca">codeto<b>3Dprint</b></span>
+<span class="marca"><img class="logo" src="assets/logo-oscuro.webp" width="34" height="40" alt="">codeto<b>3Dprint</b></span>
 <a href="https://www.instagram.com/codeto3dprint" target="_blank" rel="noopener">Instagram</a>
 <a href="https://www.tiktok.com/@codeto3dprint" target="_blank" rel="noopener">TikTok</a>
 <a href="tel:+593992731459">+593 99 273 1459</a>
@@ -220,7 +265,7 @@
 <a href="en/" hreflang="en" lang="en">English</a>
 </div></footer>
 
-<a class="btn flotante" href="#cotizar" data-cotizar>Cotizar</a>
+<a class="pill flotante" href="#cotizar" data-cotizar>Cotizar</a>
 
 <dialog id="cotizador" aria-labelledby="cotizador-titulo"><div class="caja">
 <button type="button" class="cerrar" aria-label="Cerrar">&times;</button>
@@ -232,7 +277,7 @@
 <label>¿Qué tienes?<select name="archivo"><option value="0">Archivo 3D (STL, 3MF o STEP)</option><option value="1">Fotos, medidas o boceto</option><option value="2">Solo la idea</option></select></label>
 <label>Cantidad<input name="cantidad" type="number" min="1" value="1" inputmode="numeric" required></label>
 <label class="todo">Describe tu idea (opcional)<textarea name="idea" rows="4" maxlength="600"></textarea></label>
-<div class="todo"><button class="btn" type="submit">Enviar por WhatsApp</button>
+<div class="todo"><button class="pill" type="submit">Enviar por WhatsApp</button>
 <p class="pista">Se abre WhatsApp con el mensaje listo. Allí puedes adjuntar tu archivo o fotos.</p></div>
 </form>
 </div></dialog>
