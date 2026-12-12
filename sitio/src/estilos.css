@@ -380,3 +380,10 @@ body:has(dialog[open]){overflow:hidden}
 @media (max-width:860px){
  .portada-texto{background:color-mix(in srgb,var(--fondo) 80%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:1.5rem;padding:1.25rem 1.25rem 1rem;box-shadow:0 10px 30px var(--sombra)}
 }
+
+/* v4.3: legibilidad en móvil sobre los fondos ilustrados */
+@media (max-width:860px){
+ .cifras,#preguntas{--velo:color-mix(in srgb,var(--fondo) 70%,transparent)}
+ :is(.cifras,#servicios,#videos,#trabajos,#empresas,#materiales,#preguntas) :is(h2,.w>p,.entrada,.antetitulo,summary),
+ .cifras li>*{text-shadow:0 0 4px var(--fondo),0 0 10px var(--fondo),0 0 18px var(--fondo)}
+}
