@@ -42,7 +42,7 @@
 </div></header>
 
 <main id="contenido">
-<!-- Mascota: el cubito, el cubo del logo con ojos. ART: assets/art/cubito_*_still.webp (720x720, fondo transparente), impreso en PLA azul #2467ad y blanco con capas visibles. Este SVG es el respaldo mientras no haya arte. -->
+<!-- Mascota: el cubito, el cubo del logo con ojos. Arte: assets/art/cubito_hola.webp y cubito_sentado.webp (recortes con fondo transparente). Este SVG queda solo para el indicador pequeño de los pasos. -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <symbol id="cubito" viewBox="0 0 120 132">
 <ellipse class="cubito-sombra" cx="60" cy="126" rx="44" ry="6" fill="#14304f" opacity=".16"/>
@@ -63,13 +63,13 @@
 </defs></svg>
 <!-- 1. Portada: el taller de codeto3Dprint en Cuenca, por la mañana, con la U1 imprimiendo. -->
 <section class="portada" aria-labelledby="titulo">
-<!-- ART: assets/art/taller_hero.webp (2400x1350, 16:9) y taller_hero_m.webp (1080x1916, 9:16). El taller en Cuenca con luz de mañana: mesa de madera, estantes con carretes de filamento de colores, piezas impresas, ventana con las cúpulas azules de la Catedral Nueva al fondo. Aire a la izquierda para el texto. Sin la mascota (va aparte, recortada). -->
-<div class="escenario" aria-hidden="true"></div>
+<!-- Arte: assets/art/taller_hero.webp (1344x756) y taller_hero_m.webp (756x1344), hechas en Gemini. El taller en Cuenca con luz de mañana: mesa de madera, estantes con carretes de filamento de colores, piezas impresas, ventana con las cúpulas azules de la Catedral Nueva al fondo. Aire a la izquierda para el texto. Sin la mascota (va aparte, recortada). -->
+<div class="escenario" aria-hidden="true"><picture><source media="(max-width:860px)" srcset="{{R}}assets/art/taller_hero_m.webp" width="756" height="1344"><img src="{{R}}assets/art/taller_hero.webp" width="1344" height="756" alt="" fetchpriority="high"></picture></div>
 <div class="velo" aria-hidden="true"></div>
 
 <div class="w portada-rejilla">
 <div class="portada-texto">
-<svg class="cubito" role="img" aria-label="{{El cubo de codeto3Dprint, la mascota, mira la impresora::The codeto3Dprint cube, our mascot, watches the printer}}"><use href="#cubito"/></svg>
+<img class="cubito" src="{{R}}assets/art/cubito_hola.webp" width="600" height="551" alt="{{Cubito, la mascota de codeto3Dprint, saluda::Cubito, the codeto3Dprint mascot, waves hello}}">
 <h1 id="titulo" data-palabras>{{Deja de buscar la pieza que no existe.::Stop looking for the part that doesn't exist.}}</h1>
 <p class="entrada">{{Imprimimos tu archivo o diseñamos lo que todavía no existe. De una pieza a un lote, en Cuenca y con envío a todo Ecuador.::We print your file or design what doesn't exist yet. From one part to a full batch, in Cuenca with shipping across Ecuador.}}</p>
 <div class="botones">
@@ -132,12 +132,12 @@
 <article><span class="num">3</span><h3>{{Diseñamos e imprimimos::We design and print}}</h3><p>{{Si hace falta modelar, revisas el diseño antes de imprimir.::If modeling is needed, you review the design before printing.}}</p></article>
 <article><span class="num">4</span><h3>{{Entregamos::We deliver}}</h3><p>{{En Cuenca o con envío a todo Ecuador.::In Cuenca or shipped anywhere in Ecuador.}}</p></article>
 </div>
-<!-- ART: assets/art/paso1..4.webp (2400x1350): el cubito en el taller en cada paso: 1 mira un archivo en un celular, 2 elige un carrete de filamento, 3 mira la U1 imprimir, 4 empaca una caja. Misma luz, mismo cubito. -->
+<!-- Arte: assets/art/paso1..4.webp (1344x756, hechas en Gemini): el cubito en el taller: 1 con el celular, 2 con un carrete, 3 junto a la impresora, 4 empacando una caja. -->
 <div class="escenas">
-<div class="escena e1"><div class="burbuja">{{Hola, ¿pueden imprimir esto?::Hi, can you print this?}} <span class="adjunto">pieza.stl</span></div><svg class="cubito"><use href="#cubito"/></svg></div>
-<div class="escena e2"><div class="ticket"><p>{{Material::Material}} <b>PETG</b> <i class="check">✓</i></p><p>{{Precio::Price}} <i class="check">✓</i></p><p>{{Fecha de entrega::Delivery date}} <i class="check">✓</i></p></div><svg class="cubito"><use href="#cubito"/></svg></div>
-<div class="escena e3"><div class="pila" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div><p class="chip flota">{{Diseño aprobado::Design approved}} <i class="check">✓</i></p><svg class="cubito"><use href="#cubito"/></svg></div>
-<div class="escena e4"><div class="caja-envio" aria-hidden="true"></div><p class="chip flota">{{En camino::On its way}} 📦</p><svg class="cubito"><use href="#cubito"/></svg></div>
+<div class="escena e1"><img class="fondo" aria-hidden="true" src="{{R}}assets/art/paso1.webp" srcset="{{R}}assets/art/paso1_800.webp 800w, {{R}}assets/art/paso1.webp 1344w" sizes="100vw" width="1344" height="756" alt="" loading="lazy" decoding="async"><div class="burbuja">{{Hola, ¿pueden imprimir esto?::Hi, can you print this?}} <span class="adjunto">pieza.stl</span></div></div>
+<div class="escena e2"><img class="fondo" aria-hidden="true" src="{{R}}assets/art/paso2.webp" srcset="{{R}}assets/art/paso2_800.webp 800w, {{R}}assets/art/paso2.webp 1344w" sizes="100vw" width="1344" height="756" alt="" loading="lazy" decoding="async"><div class="ticket"><p>{{Material::Material}} <b>PETG</b> <i class="check">✓</i></p><p>{{Precio::Price}} <i class="check">✓</i></p><p>{{Fecha de entrega::Delivery date}} <i class="check">✓</i></p></div></div>
+<div class="escena e3"><img class="fondo" aria-hidden="true" src="{{R}}assets/art/paso3.webp" srcset="{{R}}assets/art/paso3_800.webp 800w, {{R}}assets/art/paso3.webp 1344w" sizes="100vw" width="1344" height="756" alt="" loading="lazy" decoding="async"><p class="chip flota">{{Diseño aprobado::Design approved}} <i class="check">✓</i></p></div>
+<div class="escena e4"><img class="fondo" aria-hidden="true" src="{{R}}assets/art/paso4.webp" srcset="{{R}}assets/art/paso4_800.webp 800w, {{R}}assets/art/paso4.webp 1344w" sizes="100vw" width="1344" height="756" alt="" loading="lazy" decoding="async"><p class="chip flota">{{En camino::On its way}} 📦</p></div>
 </div>
 </div>
 </div>
@@ -239,7 +239,8 @@
 
 <!-- 10. Fin de la jornada: cotizar -->
 <section id="cotizar" class="atardecer" aria-labelledby="cotizar-titulo">
-<!-- ART: assets/art/cubito_cima.webp: el cubito sentado sobre una pieza recién terminada en la mesa del taller, con luz cálida de lámpara al final de la jornada -->
+<!-- Arte: assets/art/cotizar.webp, el cubito celebra sobre un castillo recién impreso con la luz cálida de la tarde -->
+<div class="fondo-cotizar" aria-hidden="true"><img src="{{R}}assets/art/cotizar.webp" srcset="{{R}}assets/art/cotizar_800.webp 800w, {{R}}assets/art/cotizar.webp 1344w" sizes="100vw" width="1344" height="756" alt="" loading="lazy" decoding="async"></div>
 <div class="w atardecer-rejilla">
 <div>
 <p class="antetitulo">{{Cotiza tu pieza::Get a quote}}</p>
@@ -250,16 +251,15 @@
 </div>
 <p class="pista"><a href="{{WA:Hola, tengo una pregunta.::Hi, I have a question.}}" target="_blank" rel="noopener">{{¿Dudas? Escríbenos por WhatsApp::Questions? Message us on WhatsApp}}</a></p>
 </div>
-<div class="cima" aria-hidden="true"><span></span><span></span><span></span><span></span><svg class="cubito"><use href="#cubito"/></svg></div>
 </div>
 </section>
 
-<!-- 11. Noche: el taller sigue imprimiendo. ART: assets/art/taller_noche.webp, el taller de noche con la U1 encendida y el cubito durmiendo sobre un carrete. -->
+<!-- 11. Noche: el taller sigue imprimiendo. Arte: assets/art/taller_noche.webp, el taller de noche con la impresora encendida y el cubito dormido. -->
 <section class="noche" aria-labelledby="noche-titulo">
-<div class="estrellas" aria-hidden="true"></div>
+<div class="noche-arte" aria-hidden="true"><img src="{{R}}assets/art/taller_noche.webp" srcset="{{R}}assets/art/taller_noche_800.webp 800w, {{R}}assets/art/taller_noche.webp 1344w" sizes="100vw" width="1344" height="756" alt="" loading="lazy" decoding="async"></div>
 <div class="w">
 <h2 id="noche-titulo">{{Una capa a la vez.::One layer at a time.}}<br>{{Desde Cuenca.::From Cuenca.}}</h2>
-<p class="marca-gigante" aria-label="codeto3Dprint"><span aria-hidden="true">codeto<b>3D</b>print</span><svg class="cubito a" aria-hidden="true"><use href="#cubito"/></svg><svg class="cubito b" aria-hidden="true"><use href="#cubito"/></svg></p>
+<p class="marca-gigante" aria-label="codeto3Dprint"><span aria-hidden="true">codeto<b>3D</b>print</span><img class="cubito a" aria-hidden="true" src="{{R}}assets/art/cubito_sentado.webp" width="600" height="559" alt="" loading="lazy"><img class="cubito b" aria-hidden="true" src="{{R}}assets/art/cubito_hola.webp" width="600" height="551" alt="" loading="lazy"></p>
 <p class="lema">{{Granja de impresión 3D: de una pieza a un lote.::3D print farm: from one part to a full batch.}}</p>
 <a class="tarjeta-noche" href="{{WA:Hola, avísenme cuando vendan filamentos o impresoras.::Hi, please let me know when you start selling filament or printers.}}" target="_blank" rel="noopener"><small>{{Próximamente::Coming soon}}</small><b>{{Filamentos e impresoras en Ecuador::Filament and printers in Ecuador}}</b><span>{{Estamos preparando la venta de filamentos PLA+, PETG y más, y de impresoras 3D. Escríbenos y te avisamos cuando abramos.::We're getting ready to sell PLA+, PETG and other filaments, plus 3D printers. Message us and we'll let you know when we open.}}</span><em>{{Avísame::Let me know}} →</em></a>
 </div>
