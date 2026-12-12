@@ -103,23 +103,19 @@ const ajustaFlotante = () => flotante.classList.toggle('visible', portada.getBou
 addEventListener('scroll', ajustaFlotante, { passive: true });
 ajustaFlotante();
 
-/* Portada 3D: se carga aparte para que el resto de la página no espere a Three.js */
-const taller = $('.taller');
-const empezar = () => import('./taller3d.js').then(({ crearTaller }) => {
-  const escena = crearTaller($('.lienzo', taller), { estatico: sinMovimiento.matches });
-  if (!escena) return; // sin WebGL: se queda la imagen de la mascota
-  return escena.cargado.then(() => escena);
-}).then((escena) => {
-  if (!escena) return;
-  $('.capa-total', taller).textContent = escena.capas;
-  const cabezal = $('.cabezal-n', taller);
-  escena.alCambiarCabezal = (i) => { if (cabezal) cabezal.textContent = i >= 0 ? `T${i}` : '—'; };
-  const capa = $('.capa-n', taller);
-  escena.alCambiarCapa = (n) => { capa.textContent = n; taller.classList.toggle('terminado', n >= escena.capas); };
-  taller.classList.add('listo');
-  addEventListener('cambio-tema', () => escena.tema());
-  if (sinMovimiento.matches) { escena.progreso(1); return; }
-  escena.animaHasta(1, 10000); // se arma sola, sin bajar la página
-}).catch(() => { /* si falla la carga, se queda la imagen */ });
-if (document.readyState === 'complete') empezar();
-else addEventListener('load', empezar, { once: true });
+/* Portada: video de la U1 imprimiendo la mascota (uno para escritorio y otro para celular).
+   Se reproduce una vez y se queda en la mascota saludando; tocarlo lo repite.
+   Con movimiento reducido solo se muestra la imagen final. */
+const video = $('.portada-video');
+if (video) {
+  const movil = matchMedia('(max-width: 860px)').matches;
+  const base = video.dataset[movil ? 'movil' : 'escritorio'];
+  video.poster = `${base}-fin.webp`;
+  if (!sinMovimiento.matches) {
+    video.src = `${base}.mp4`;
+    video.preload = 'auto';
+    const reproduce = () => { try { video.play()?.catch(() => {}); } catch { /* sin video: queda la imagen */ } };
+    reproduce();
+    video.parentElement.addEventListener('click', () => { video.currentTime = 0; reproduce(); });
+  }
+}
